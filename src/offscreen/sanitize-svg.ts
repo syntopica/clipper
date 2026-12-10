@@ -26,6 +26,7 @@ export function sanitizeSvg(svg: string): string | null {
     FORBID_TAGS: ['style', 'foreignObject'],
     RETURN_DOM_FRAGMENT: true,
   })
+  if (fragment === null) return null
   const root = fragment.firstElementChild
   if (root === null || root.localName !== 'svg') return null
   return new XMLSerializer().serializeToString(root)

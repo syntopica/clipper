@@ -1,3 +1,4 @@
+import { element } from './element'
 import { imagesEnabled } from '../background/assets/images-enabled'
 import { defaultMachineName } from '../shared/default-machine-name'
 import { getCaptureToken } from '../shared/get-capture-token'
@@ -21,6 +22,7 @@ export async function load(): Promise<void> {
   textArea('denylistedHostnames').value = (settings?.denylistedHostnames ?? []).join('\n')
   textArea('privateHostnames').value = (settings?.privateHostnames ?? []).join('\n')
   field('downloadImages').checked = await imagesEnabled()
+  ;(element('settings') as HTMLFieldSetElement).disabled = false
   await renderAuth()
   await renderFailedJobs()
 }

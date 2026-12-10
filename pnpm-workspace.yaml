@@ -2,3 +2,11 @@ minimumReleaseAge: 1440
 blockExoticSubdeps: true
 allowBuilds:
   esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@playwright/test@1.66.0'
+  - '@types/node@26.6.12'
+  - 'jsdom@31.1.0'
+  - 'lru-cache@11.6.0'
+  - 'playwright-core@1.66.0'
+  - 'playwright@1.66.0'
