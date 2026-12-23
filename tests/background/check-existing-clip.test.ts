@@ -1,14 +1,22 @@
 import { checkExistingClip } from '../../src/background/check-existing-clip'
 
 const context = { token: 't', owner: 'o', repo: 'r' }
-const base = { branch: 'main', dirPath: 'clips/pending/2026/07/x', clipId: 'ID1', contentSha256: 'a'.repeat(64) }
+const base = {
+  branch: 'main',
+  dirPath: 'clips/pending/2026/07/x',
+  clipId: 'ID1',
+  contentSha256: 'a'.repeat(64),
+}
 
 function mockMetadata(metadata: unknown | null, status = 200): void {
   globalThis.fetch = vi.fn(async () =>
     metadata === null
       ? new Response('{"message":"Not Found"}', { status: 404 })
-      : new Response(JSON.stringify(metadata), { status, headers: { 'content-type': 'application/json' } }),
-  ) as unknown as typeof fetch
+      : new Response(JSON.stringify(metadata), {
+          status,
+          headers: { 'content-type': 'application/json' },
+        }),
+  )
 }
 
 test('absent when metadata.json is a 404', async () => {
@@ -33,11 +41,13 @@ test('conflict when the same clip id holds different content', async () => {
 
 test('reads the clip metadata.json on the target branch as raw content', async () => {
   let seen: { url: string; accept: string } | undefined
-  globalThis.fetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
-    const headers = (init?.headers ?? {}) as Record<string, string>
-    seen = { url: String(url), accept: headers.accept as string }
-    return new Response('{"message":"Not Found"}', { status: 404 })
-  }) as unknown as typeof fetch
+  globalThis.fetch = vi.fn(
+    async (url: string | URL | Request, init?: RequestInit) => {
+      const headers = (init?.headers ?? {}) as Record<string, string>
+      seen = { url: String(url), accept: headers['accept'] as string }
+      return new Response('{"message":"Not Found"}', { status: 404 })
+    },
+  )
 
   await checkExistingClip(context, { ...base, branch: 'feature/a&b' })
   expect(seen?.url).toBe(

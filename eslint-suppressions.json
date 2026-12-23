@@ -1,0 +1,1172 @@
+{
+  "build.mjs": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 3
+    }
+  },
+  "e2e/extension-fixture.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    },
+    "code-policy/one-primary-unit": {
+      "count": 1
+    }
+  },
+  "e2e/lifecycle.e2e.ts": {
+    "@typescript-eslint/no-misused-spread": {
+      "count": 1
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
+    "@typescript-eslint/prefer-promise-reject-errors": {
+      "count": 4
+    },
+    "@typescript-eslint/require-await": {
+      "count": 1
+    },
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 3
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 3
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "scripts/build-icons.mjs": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 4
+    },
+    "security/detect-non-literal-fs-filename": {
+      "count": 2
+    }
+  },
+  "scripts/manifest-public-key.mjs": {
+    "security/detect-non-literal-fs-filename": {
+      "count": 1
+    }
+  },
+  "scripts/package-store.mjs": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/background/assets/check-decode-size.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 4
+    }
+  },
+  "src/background/assets/collect-clip-assets.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/background/assets/ensure-offscreen-document.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/background/assets/fetch-vetted-asset.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 2
+    },
+    "complexity": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/background/assets/fits-decode-cap.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/background/assets/gif-dimensions.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/background/assets/jpeg-dimensions.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/background/assets/prepare-image-asset.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 2
+    }
+  },
+  "src/background/assets/prepare-job-assets.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/background/assets/read-capped-body.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 2
+    }
+  },
+  "src/background/assets/reencode-as-webp.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 2
+    }
+  },
+  "src/background/assets/sanitize-svg-offscreen.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/background/assets/sniff-image-kind.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/background/assets/vp8-frame-dimensions.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/background/assets/vp8l-frame-dimensions.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/background/assets/webp-dimensions.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 2
+    },
+    "complexity": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/background/begin-capture.ts": {
+    "@typescript-eslint/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "promise/prefer-await-to-callbacks": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/background/check-existing-clip.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 3
+    },
+    "code-policy/one-primary-unit": {
+      "count": 1
+    }
+  },
+  "src/background/commit-clip.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/background/create-blob.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/background/create-commit.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 2
+    }
+  },
+  "src/background/create-tree.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 2
+    }
+  },
+  "src/background/flash-error-icon.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/background/get-head-commit.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 3
+    }
+  },
+  "src/background/github-failure-kind.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    },
+    "code-policy/one-primary-unit": {
+      "count": 1
+    }
+  },
+  "src/background/github-fetch.ts": {
+    "@typescript-eslint/no-misused-spread": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    },
+    "code-policy/one-primary-unit": {
+      "count": 1
+    }
+  },
+  "src/background/github-request-error.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 1
+    }
+  },
+  "src/background/handle-captured-page.ts": {
+    "@typescript-eslint/require-await": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/background/icon-paths.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/background/is-runtime-message.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/background/queue/ensure-job-assets.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/background/queue/open-queue-database.ts": {
+    "@typescript-eslint/prefer-promise-reject-errors": {
+      "count": 1
+    }
+  },
+  "src/background/queue/request-result.ts": {
+    "@typescript-eslint/prefer-promise-reject-errors": {
+      "count": 1
+    }
+  },
+  "src/background/queue/retry-delay-ms.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 2
+    }
+  },
+  "src/background/queue/run-queued-job.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/background/queue/transaction-done.ts": {
+    "@typescript-eslint/prefer-promise-reject-errors": {
+      "count": 1
+    }
+  },
+  "src/background/report-clip-to-service.ts": {
+    "security/detect-possible-timing-attacks": {
+      "count": 1
+    }
+  },
+  "src/background/report-failure.ts": {
+    "@typescript-eslint/use-unknown-in-catch-callback-variable": {
+      "count": 3
+    },
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/background/resume-queue-safely.ts": {
+    "@typescript-eslint/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "promise/prefer-await-to-callbacks": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/background/retry-transient-github.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    },
+    "code-policy/one-primary-unit": {
+      "count": 2
+    }
+  },
+  "src/background/service-worker.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/background/set-badge.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/background/settle-job-outcome.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    },
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/background/start-capture.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/background/with-keepalive.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/content/build-x-tweet-cell.ts": {
+    "sonarjs/no-duplicate-string": {
+      "count": 1
+    }
+  },
+  "src/content/capture-page.ts": {
+    "promise/prefer-await-to-callbacks": {
+      "count": 1
+    }
+  },
+  "src/content/choose-image-source.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/content/collect-page-metadata.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    },
+    "code-policy/one-primary-unit": {
+      "count": 1
+    }
+  },
+  "src/content/dropped-content-links.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    },
+    "code-policy/one-primary-unit": {
+      "count": 1
+    },
+    "complexity": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/content/expand-tco-urls.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/content/extract-content.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 5
+    },
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 2
+    },
+    "code-policy/one-primary-unit": {
+      "count": 2
+    },
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/content/inject-missing-x-thread-tweets.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/content/is-url-like-text.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "regexp/no-unused-capturing-group": {
+      "count": 3
+    }
+  },
+  "src/content/largest-srcset-candidate.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/content/record-x-tweets.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/content/resolve-urls.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 3
+    }
+  },
+  "src/content/spell-out-x-tweet-links.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    }
+  },
+  "src/content/to-x-tweet.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 4
+    },
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/content/unwrap-redirect.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/content/x-page-hook.ts": {
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    },
+    "@typescript-eslint/unbound-method": {
+      "count": 3
+    },
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 6
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/content/x-tweet-stash.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/offscreen/keep-svg-attribute.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 1
+    },
+    "regexp/no-unused-capturing-group": {
+      "count": 1
+    }
+  },
+  "src/options/load.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/options/open-github.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/popup/status-sentence.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/shared/build-clip-files.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 2
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 2
+    },
+    "code-policy/one-primary-unit": {
+      "count": 2
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/shared/clip-dir-name.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/shared/clip-path.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/shared/credential-from-token-response.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/shared/device-flow-error-message.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/shared/exchange-device-code.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/shared/fetch-clip-status.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/shared/fetch-github-login.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/shared/get-access-token.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/shared/is-private-ipv4.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/shared/is-private-ipv6.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 4
+    }
+  },
+  "src/shared/is-x-host.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/shared/normalize-url.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 2
+    }
+  },
+  "src/shared/parse-hostname-list.ts": {
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    },
+    "code-policy/one-primary-unit": {
+      "count": 1
+    }
+  },
+  "src/shared/poll-for-credential.ts": {
+    "code-policy/no-hidden-top-level-declarations": {
+      "count": 1
+    }
+  },
+  "src/shared/post-oauth-form.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 1
+    }
+  },
+  "src/shared/push-clip-state.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 1
+    }
+  },
+  "src/shared/record-capture.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 1
+    },
+    "code-policy/no-inline-types-in-runtime-files": {
+      "count": 1
+    }
+  },
+  "src/shared/rewrite-image-references.ts": {
+    "security/detect-non-literal-regexp": {
+      "count": 1
+    }
+  },
+  "src/shared/set-capture-token.ts": {
+    "security/detect-possible-timing-attacks": {
+      "count": 1
+    }
+  },
+  "src/types/turndown-plugin-gfm.d.ts": {
+    "@typescript-eslint/no-require-imports": {
+      "count": 1
+    }
+  },
+  "tests/background/assets/asset-pipeline.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 21
+    },
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 2
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 11
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "sonarjs/no-duplicate-string": {
+      "count": 2
+    }
+  },
+  "tests/background/assets/asset-policy.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 2
+    },
+    "@typescript-eslint/require-await": {
+      "count": 3
+    },
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 2
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 3
+    },
+    "sonarjs/no-duplicate-string": {
+      "count": 1
+    }
+  },
+  "tests/background/check-existing-clip.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    },
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 2
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/background/clip-queue.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-class-instance-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/require-await": {
+      "count": 7
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 12
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "tests/background/commit-clip.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 3
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 2
+    },
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 2
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 3
+    },
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "sonarjs/no-duplicate-string": {
+      "count": 3
+    }
+  },
+  "tests/background/github-primitives.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/require-await": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 6
+    }
+  },
+  "tests/background/github-request-error.test.ts": {
+    "@typescript-eslint/require-await": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 4
+    }
+  },
+  "tests/background/handle-captured-page.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 7
+    },
+    "@typescript-eslint/require-await": {
+      "count": 4
+    },
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 2
+    },
+    "complexity": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "tests/background/is-runtime-message.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/background/report-failure.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    },
+    "sonarjs/no-duplicate-string": {
+      "count": 1
+    }
+  },
+  "tests/background/retry-transient-github.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 6
+    },
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "tests/background/set-badge.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 2
+    }
+  },
+  "tests/background/tab-status.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "sonarjs/no-duplicate-string": {
+      "count": 1
+    }
+  },
+  "tests/background/with-keepalive.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/chrome-mock.ts": {
+    "@typescript-eslint/no-dynamic-delete": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 13
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "tests/content/apply-x-page-metadata.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 3
+    }
+  },
+  "tests/content/build-captured-payload.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    },
+    "security/detect-non-literal-fs-filename": {
+      "count": 1
+    }
+  },
+  "tests/content/collect-page-metadata.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/content/dropped-content-links.test.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 2
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 3
+    },
+    "sonarjs/no-duplicate-string": {
+      "count": 1
+    }
+  },
+  "tests/content/extract-content.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    },
+    "security/detect-non-literal-fs-filename": {
+      "count": 1
+    }
+  },
+  "tests/content/extract-x-tweets.test.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/content/get-selection-html.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/content/image-sources.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 5
+    }
+  },
+  "tests/content/prepare-x-page.test.ts": {
+    "@typescript-eslint/require-await": {
+      "count": 2
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 3
+    },
+    "sonarjs/no-duplicate-string": {
+      "count": 3
+    }
+  },
+  "tests/content/read-canonical-url.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/content/record-x-tweets.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 3
+    },
+    "sonarjs/no-duplicate-string": {
+      "count": 1
+    }
+  },
+  "tests/content/resolve-urls.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/content/same-origin-fetch.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/content/sanitize-html.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/content/to-markdown.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/content/url-labelled-links.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 2
+    },
+    "security/detect-non-literal-fs-filename": {
+      "count": 1
+    }
+  },
+  "tests/lift-selector-length-limit.ts": {
+    "@typescript-eslint/unbound-method": {
+      "count": 1
+    }
+  },
+  "tests/offscreen/sanitize-svg.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/options/download-images.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/options/failed-jobs.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 4
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 7
+    }
+  },
+  "tests/options/save-settings.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/popup/status-sentence.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 2
+    }
+  },
+  "tests/setup.ts": {
+    "@typescript-eslint/no-unnecessary-condition": {
+      "count": 2
+    }
+  },
+  "tests/shared/asset-helpers.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 3
+    }
+  },
+  "tests/shared/build-clip-files.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 3
+    }
+  },
+  "tests/shared/build-frontmatter.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 2
+    }
+  },
+  "tests/shared/clip-dir-name.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 2
+    }
+  },
+  "tests/shared/clip-path.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/shared/credential.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 4
+    }
+  },
+  "tests/shared/default-machine-name.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/shared/device-flow.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 2
+    }
+  },
+  "tests/shared/fetch-clip-status.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "sonarjs/no-duplicate-string": {
+      "count": 1
+    }
+  },
+  "tests/shared/get-access-token.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/shared/hostname-lists.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 4
+    },
+    "sonarjs/no-duplicate-string": {
+      "count": 1
+    }
+  },
+  "tests/shared/is-denylisted-hostname.test.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 1
+    },
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 2
+    }
+  },
+  "tests/shared/normalize-hostname.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/shared/normalize-markdown.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/shared/normalize-url.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/shared/settings.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 2
+    }
+  },
+  "tests/shared/sha256-hex.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/shared/slugify.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 1
+    }
+  },
+  "tests/split-selector-list.ts": {
+    "complexity": {
+      "count": 1
+    }
+  }
+}

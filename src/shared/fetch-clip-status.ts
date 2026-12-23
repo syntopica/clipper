@@ -26,9 +26,12 @@ export async function fetchClipStatus(url: string): Promise<ClipStatus> {
   const origin = await captureServiceOrigin()
   if (token === null || origin === null) return ABSENT
   try {
-    const response = await fetch(`${origin}/api/have?url=${encodeURIComponent(url)}`, {
-      headers: { authorization: `Bearer ${token}` },
-    })
+    const response = await fetch(
+      `${origin}/api/have?url=${encodeURIComponent(url)}`,
+      {
+        headers: { authorization: `Bearer ${token}` },
+      },
+    )
     if (!response.ok) return ABSENT
     const parsed = HaveResponseSchema.safeParse(await response.json())
     if (!parsed.success) return ABSENT

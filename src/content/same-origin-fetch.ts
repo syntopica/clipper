@@ -11,13 +11,15 @@
 // guarantee the sync-only path used to give - nothing about a clipped page
 // reaches a third party - while letting the same-origin extractors work.
 export function sameOriginFetch(pageHostname: string): typeof globalThis.fetch {
-  return (input, init) => {
+  return async (input, init) => {
     const url = input instanceof Request ? input.url : String(input)
     let hostname: string
     try {
       hostname = new URL(url, `https://${pageHostname}`).hostname
     } catch {
-      return Promise.reject(new Error(`extraction blocked an unparseable url: ${url}`))
+      return Promise.reject(
+        new Error(`extraction blocked an unparseable url: ${url}`),
+      )
     }
     if (hostname !== pageHostname) {
       return Promise.reject(

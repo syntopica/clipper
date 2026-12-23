@@ -21,7 +21,8 @@ export async function acquireLease(
   try {
     const transaction = database.transaction(JOBS_STORE_NAME, 'readwrite')
     const store = transaction.objectStore(JOBS_STORE_NAME)
-    const job = (await requestResult(store.get(clipId))) as QueuedClipJob | undefined
+    const job = (await requestResult(store.get(clipId))) as
+      QueuedClipJob | undefined
     if (job === undefined || !isJobDue(job, now)) {
       await transactionDone(transaction)
       return null

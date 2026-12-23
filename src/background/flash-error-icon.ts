@@ -10,8 +10,12 @@ import { RESULT_VISIBLE_MS } from './result-visible-ms'
 // A tab that is painted afterwards takes its own colour back, because a per-tab
 // icon overrides the global one.
 export function flashErrorIcon(): void {
-  void chrome.action.setIcon({ path: iconPaths('error') }).catch(() => undefined)
+  void chrome.action
+    .setIcon({ path: iconPaths('error') })
+    .catch(() => undefined)
   setTimeout(() => {
-    void chrome.action.setIcon({ path: iconPaths('absent') }).catch(() => undefined)
+    void chrome.action
+      .setIcon({ path: iconPaths('absent') })
+      .catch(() => undefined)
   }, RESULT_VISIBLE_MS)
 }

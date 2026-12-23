@@ -6,5 +6,8 @@ import type { GithubRequestError } from './github-request-error'
 export function isRateLimited(error: GithubRequestError): boolean {
   if (error.status === 429) return true
   if (error.status !== 403) return false
-  return error.headers.has('retry-after') || error.headers.get('x-ratelimit-remaining') === '0'
+  return (
+    error.headers.has('retry-after') ||
+    error.headers.get('x-ratelimit-remaining') === '0'
+  )
 }

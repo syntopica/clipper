@@ -1,6 +1,7 @@
 minimumReleaseAge: 1440
 blockExoticSubdeps: true
 allowBuilds:
+  lefthook: true
   esbuild: true
 
 minimumReleaseAgeExclude:
@@ -10,3 +11,11 @@ minimumReleaseAgeExclude:
   - 'lru-cache@11.6.0'
   - 'playwright-core@1.66.0'
   - 'playwright@1.66.0'
+overrides:
+  # Only defuddle/node uses linkedom, the extension bundles defuddle/full.
+  # Dropping it removes the domutils advisories (GHSA-42h4-gpjh-8xhf and five more).
+  'defuddle>linkedom': '-'
+  # GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, under type-coverage. Dev only.
+  'minimatch@>=7.0.0 <11.0.8': ^11.0.8
+  # GHSA-p4f5-76q4-ffq7, under vitest. Dev only.
+  'vite@>=8.3.0 <8.3.7': ^8.3.7

@@ -11,7 +11,8 @@ export function isInspectableUrl(
   if (url === undefined) return false
   try {
     const parsed = new URL(url)
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:')
+      return false
     return !isDenylistedHostname(parsed.hostname, userDenylist)
   } catch {
     return false

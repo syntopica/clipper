@@ -6,5 +6,3 @@ export const ClipStateSchema = z.object({
   failure: z.string().nullable(),
   brainCommit: z.string().nullable(),
 })
-
-export type ClipState = z.infer<typeof ClipStateSchema>

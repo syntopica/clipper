@@ -27,5 +27,7 @@ test('bounds a pathological hostname too, not just the title', () => {
 })
 
 test('a title that slugifies to nothing leaves no double separator', () => {
-  expect(clipDirName({ ...base, title: '***' })).toBe('2026-07-26-simonwillison-net-01j3abcd')
+  expect(clipDirName({ ...base, title: '***' })).toBe(
+    '2026-07-26-simonwillison-net-01j3abcd',
+  )
 })

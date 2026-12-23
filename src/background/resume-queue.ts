@@ -1,7 +1,7 @@
+import { processJob } from './process-job'
 import { isJobDue } from './queue/is-job-due'
 import { listJobs } from './queue/list-jobs'
 import { scheduleRetryAlarm } from './queue/schedule-retry-alarm'
-import { processJob } from './process-job'
 
 // Pick up every job that is due - fresh, waiting out a retry whose time has
 // come, or left `uploading` by a worker whose lease has lapsed - one at a

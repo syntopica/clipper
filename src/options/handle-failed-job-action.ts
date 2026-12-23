@@ -9,14 +9,16 @@ import { say } from './say'
 // discard deletes it, page payload and all.
 export async function handleFailedJobAction(event: Event): Promise<void> {
   const button = (event.target as HTMLElement).closest('button')
-  const clipId = button?.closest('li')?.dataset.clipId
+  const clipId = button?.closest('li')?.dataset['clipId']
   if (!button || clipId === undefined) return
-  if (button.dataset.action === 'retry') {
+  if (button.dataset['action'] === 'retry') {
     if (await resetFailedJob(clipId)) {
-      await chrome.runtime.sendMessage({ type: 'resume-queue' } satisfies ResumeQueuePayload)
+      await chrome.runtime.sendMessage({
+        type: 'resume-queue',
+      } satisfies ResumeQueuePayload)
       say('Queued again.')
     }
-  } else if (button.dataset.action === 'discard') {
+  } else if (button.dataset['action'] === 'discard') {
     await deleteJob(clipId)
     say('Discarded.')
   }

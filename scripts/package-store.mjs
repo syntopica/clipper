@@ -14,5 +14,8 @@ const manifest = JSON.parse(await readFile('store/manifest.json', 'utf8'))
 delete manifest.key
 await writeFile('store/manifest.json', `${JSON.stringify(manifest, null, 2)}\n`)
 
-execFileSync('zip', ['-qr', '../clipper-store.zip', '.'], { cwd: 'store', stdio: 'inherit' })
+execFileSync('zip', ['-qr', '../clipper-store.zip', '.'], {
+  cwd: 'store',
+  stdio: 'inherit',
+})
 await rm('store', { recursive: true, force: true })

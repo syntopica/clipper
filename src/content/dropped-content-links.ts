@@ -16,7 +16,7 @@ import { unwrapRedirect } from './unwrap-redirect'
 // through to the `article` element recovers the links on X at the cost of six
 // times the markup. So the extractor is left alone and only the url-labelled
 // anchors it dropped are recovered.
-export interface DroppedLink {
+export type DroppedLink = {
   href: string
   text: string
 }

@@ -1,4 +1,7 @@
-export function resolveUrlOrNull(value: string | null, baseUri: string): string | null {
+export function resolveUrlOrNull(
+  value: string | null,
+  baseUri: string,
+): string | null {
   if (!value) return null
   try {
     return new URL(value.trim(), baseUri).href

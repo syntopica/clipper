@@ -38,7 +38,7 @@ chrome.commands.onCommand.addListener((command, tab) => {
 chrome.tabs.onActivated.addListener(({ tabId }) => {
   void chrome.tabs
     .get(tabId)
-    .then((tab) => refreshTabStatus(tabId, tab.url))
+    .then(async (tab) => refreshTabStatus(tabId, tab.url))
     .catch(() => undefined)
 })
 

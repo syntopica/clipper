@@ -25,19 +25,35 @@ export async function prepareImageAsset(
   let prepared: AssetResult<PreparedImage>
   if (kind === 'svg') {
     if (blob.size > LIMITS.MAX_GIT_BLOB_BYTES) {
-      return { ok: false, reason: `SVG larger than ${LIMITS.MAX_GIT_BLOB_BYTES} bytes` }
+      return {
+        ok: false,
+        reason: `SVG larger than ${LIMITS.MAX_GIT_BLOB_BYTES} bytes`,
+      }
     }
     const clean = await processors.sanitizeSvg(await blob.text())
     if (clean === null) return { ok: false, reason: 'not an SVG document' }
-    prepared = { ok: true, value: { bytes: new TextEncoder().encode(clean).buffer as ArrayBuffer, extension: 'svg' } }
+    prepared = {
+      ok: true,
+      value: {
+        bytes: new TextEncoder().encode(clean).buffer,
+        extension: 'svg',
+      },
+    }
   } else if (kind === 'gif') {
-    if (!(await decodesAsImage(blob, processors.decode))) return { ok: false, reason: 'does not decode as an image' }
+    if (!(await decodesAsImage(blob, processors.decode)))
+      return { ok: false, reason: 'does not decode as an image' }
     prepared = { ok: true, value: { bytes, extension: 'gif' } }
   } else {
     prepared = await prepareRasterImage(blob, kind, processors)
   }
-  if (prepared.ok && prepared.value.bytes.byteLength > LIMITS.MAX_GIT_BLOB_BYTES) {
-    return { ok: false, reason: `larger than ${LIMITS.MAX_GIT_BLOB_BYTES} bytes after compression` }
+  if (
+    prepared.ok &&
+    prepared.value.bytes.byteLength > LIMITS.MAX_GIT_BLOB_BYTES
+  ) {
+    return {
+      ok: false,
+      reason: `larger than ${LIMITS.MAX_GIT_BLOB_BYTES} bytes after compression`,
+    }
   }
   return prepared
 }

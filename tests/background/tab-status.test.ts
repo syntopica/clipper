@@ -47,25 +47,30 @@ describe('resolveClipStatus', () => {
   const session = (stored: Record<string, unknown>) => ({
     storage: {
       session: {
-        get: vi.fn((keys: string[]) =>
+        get: vi.fn(async (keys: string[]) =>
           Promise.resolve(
-            Object.fromEntries(Object.entries(stored).filter(([key]) => keys.includes(key))),
+            Object.fromEntries(
+              Object.entries(stored).filter(([key]) => keys.includes(key)),
+            ),
           ),
         ),
-        set: vi.fn((entry: Record<string, unknown>) => {
+        set: vi.fn(async (entry: Record<string, unknown>) => {
           Object.assign(stored, entry)
           return Promise.resolve()
         }),
       },
       local: {
-        get: vi.fn(() =>
-          Promise.resolve({ captureToken: 'test-token', machineName: 'test-machine' }),
+        get: vi.fn(async () =>
+          Promise.resolve({
+            captureToken: 'test-token',
+            machineName: 'test-machine',
+          }),
         ),
       },
       // The capture origin is a setting, so the status lookup reads it from
       // sync storage before it asks the service anything.
       sync: {
-        get: vi.fn(() =>
+        get: vi.fn(async () =>
           Promise.resolve({
             owner: 'Owner',
             repo: 'clips',
@@ -92,7 +97,9 @@ describe('resolveClipStatus', () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
 
-    expect((await resolveClipStatus('https://example.com/a')).state).toBe('ingested')
+    expect((await resolveClipStatus('https://example.com/a')).state).toBe(
+      'ingested',
+    )
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
@@ -101,10 +108,12 @@ describe('resolveClipStatus', () => {
     vi.stubGlobal('chrome', session(stored))
     vi.stubGlobal(
       'fetch',
-      vi.fn(() => Promise.reject(new Error('ECONNREFUSED'))),
+      vi.fn(async () => Promise.reject(new Error('ECONNREFUSED'))),
     )
 
-    expect((await resolveClipStatus('https://example.com/a')).state).toBe('absent')
+    expect((await resolveClipStatus('https://example.com/a')).state).toBe(
+      'absent',
+    )
     expect(Object.keys(stored)).toHaveLength(0)
   })
 
@@ -113,7 +122,7 @@ describe('resolveClipStatus', () => {
     vi.stubGlobal('chrome', session(stored))
     vi.stubGlobal(
       'fetch',
-      vi.fn(() =>
+      vi.fn(async () =>
         Promise.resolve(
           new Response(
             JSON.stringify({

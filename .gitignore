@@ -10,3 +10,5 @@ TODO_HISTORY_INDEX.jsonl
 # Playwright run output
 test-results/
 playwright-report/
+coverage/
+*.tsbuildinfo

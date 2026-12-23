@@ -17,7 +17,10 @@ const GRAPHQL_PATH = '/i/api/graphql/'
 function relay(url: string, body: string): void {
   if (!url.includes(GRAPHQL_PATH)) return
   try {
-    window.postMessage({ source: X_GRAPHQL_MESSAGE_SOURCE, body }, window.location.origin)
+    window.postMessage(
+      { source: X_GRAPHQL_MESSAGE_SOURCE, body },
+      window.location.origin,
+    )
   } catch {
     // A body that cannot be cloned or posted is simply not relayed.
   }
@@ -26,13 +29,19 @@ function relay(url: string, body: string): void {
 const trackedUrls = new WeakMap<XMLHttpRequest, string>()
 
 const originalOpen = XMLHttpRequest.prototype.open
-XMLHttpRequest.prototype.open = function (this: XMLHttpRequest, ...args: unknown[]) {
+XMLHttpRequest.prototype.open = function (
+  this: XMLHttpRequest,
+  ...args: unknown[]
+) {
   trackedUrls.set(this, String(args[1]))
   return Reflect.apply(originalOpen, this, args)
 } as typeof XMLHttpRequest.prototype.open
 
 const originalSend = XMLHttpRequest.prototype.send
-XMLHttpRequest.prototype.send = function (this: XMLHttpRequest, ...args: unknown[]) {
+XMLHttpRequest.prototype.send = function (
+  this: XMLHttpRequest,
+  ...args: unknown[]
+) {
   this.addEventListener('load', () => {
     const url = trackedUrls.get(this)
     if (!url) return
@@ -55,12 +64,18 @@ window.fetch = async (...args: Parameters<typeof fetch>) => {
   try {
     const input = args[0]
     const url =
-      typeof input === 'string' ? input : input instanceof Request ? input.url : String(input)
+      typeof input === 'string'
+        ? input
+        : input instanceof Request
+          ? input.url
+          : String(input)
     if (url.includes(GRAPHQL_PATH)) {
       void response
         .clone()
         .text()
-        .then((body) => relay(url, body))
+        .then((body) => {
+          relay(url, body)
+        })
         .catch(() => {})
     }
   } catch {

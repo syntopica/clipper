@@ -11,7 +11,14 @@ test('scripts, event handlers, styles and foreign objects are removed; drawing s
   expect(clean).toContain('xmlns="http://www.w3.org/2000/svg"')
   expect(clean).toContain('viewBox="0 0 10 10"')
   expect(clean).toContain('<rect')
-  for (const gone of ['script', 'onload', 'onclick', 'style', 'foreignObject', 'evil.example']) {
+  for (const gone of [
+    'script',
+    'onload',
+    'onclick',
+    'style',
+    'foreignObject',
+    'evil.example',
+  ]) {
     expect(clean).not.toContain(gone)
   }
 })
@@ -36,13 +43,25 @@ test('something that is not an SVG document is refused', () => {
 })
 
 test.each([
-  ['a quoted url hiding its closing paren', `<rect fill="url('https://evil.example/a)b')"/>`],
+  [
+    'a quoted url hiding its closing paren',
+    `<rect fill="url('https://evil.example/a)b')"/>`,
+  ],
   ['a CSS-escaped url', '<rect style="fill: u\\72l(https://evil.example/x)"/>'],
-  ['image-set with a bare string', `<rect style="fill: image-set('https://evil.example/x' 1x)"/>`],
+  [
+    'image-set with a bare string',
+    `<rect style="fill: image-set('https://evil.example/x' 1x)"/>`,
+  ],
   ['an uppercase URL function', '<rect fill="URL( https://evil.example/x )"/>'],
   ['a javascript: link', '<a href="javascript:alert(1)"><rect/></a>'],
-  ['a data: image', '<image href="data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="/>'],
-  ['an xlink:href to another origin', '<a xlink:href="https://evil.example/"><rect/></a>'],
+  [
+    'a data: image',
+    '<image href="data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="/>',
+  ],
+  [
+    'an xlink:href to another origin',
+    '<a xlink:href="https://evil.example/"><rect/></a>',
+  ],
 ])('%s is removed', (_name, inner) => {
   const clean = sanitizeSvg(
     `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${inner}<circle r="1"/></svg>`,
@@ -57,7 +76,9 @@ test('event handlers in any case, <use> and <foreignObject> do not survive', () 
       '<use href="https://evil.example/s.svg#a"/><foreignObject><iframe src="https://evil.example"/></foreignObject></svg>',
   )
   expect(clean).toContain('<rect')
-  expect(clean).not.toMatch(/onclick|onmouseover|<use|foreignObject|iframe|evil\.example/i)
+  expect(clean).not.toMatch(
+    /onclick|onmouseover|<use|foreignObject|iframe|evil\.example/i,
+  )
 })
 
 test('an internal DTD subset is refused before the XML parse can expand it', () => {

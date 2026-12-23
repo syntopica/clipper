@@ -1,7 +1,7 @@
-import type { Extractor } from '../content/extract-content'
 import type { PageMetadata } from '../content/collect-page-metadata'
+import type { Extractor } from '../content/extract-content'
 
-export interface CapturedPagePayload {
+export type CapturedPagePayload = {
   type: 'clip-captured'
   url: string
   markdown: string

@@ -2,8 +2,14 @@ import { commitClip } from '../../src/background/commit-clip'
 import { GithubRequestError } from '../../src/background/github-request-error'
 import { retryTransientGithub } from '../../src/background/retry-transient-github'
 
-function failure(status: number, headers: Record<string, string> = {}): GithubRequestError {
-  return new GithubRequestError('blob creation', new Response('{}', { status, headers }))
+function failure(
+  status: number,
+  headers: Record<string, string> = {},
+): GithubRequestError {
+  return new GithubRequestError(
+    'blob creation',
+    new Response('{}', { status, headers }),
+  )
 }
 
 function options(waits: number[]) {
@@ -83,26 +89,46 @@ test('blobs are created one at a time, and a throttled blob is retried', async (
       maxInFlight = Math.max(maxInFlight, inFlight)
       await new Promise((resolve) => setTimeout(resolve, 1))
       inFlight -= 1
-      if (blobCalls === 2) return new Response('{}', { status: 403, headers: { 'retry-after': '1' } })
-      return new Response(JSON.stringify({ sha: `b${blobCalls}` }), { status: 200 })
+      if (blobCalls === 2)
+        return new Response('{}', {
+          status: 403,
+          headers: { 'retry-after': '1' },
+        })
+      return new Response(JSON.stringify({ sha: `b${blobCalls}` }), {
+        status: 200,
+      })
     }
-    if (href.includes('/git/ref/heads/')) return new Response('{"object":{"sha":"c1"}}', { status: 200 })
-    if (href.includes('/git/commits/')) return new Response('{"sha":"c1","tree":{"sha":"t1"}}', { status: 200 })
-    if (href.endsWith('/git/trees')) return new Response('{"sha":"t2"}', { status: 200 })
-    if (href.endsWith('/git/commits')) return new Response('{"sha":"c2"}', { status: 200 })
-    if (href.includes('/git/refs/heads/')) return new Response('{}', { status: 200 })
+    if (href.includes('/git/ref/heads/'))
+      return new Response('{"object":{"sha":"c1"}}', { status: 200 })
+    if (href.includes('/git/commits/'))
+      return new Response('{"sha":"c1","tree":{"sha":"t1"}}', { status: 200 })
+    if (href.endsWith('/git/trees'))
+      return new Response('{"sha":"t2"}', { status: 200 })
+    if (href.endsWith('/git/commits'))
+      return new Response('{"sha":"c2"}', { status: 200 })
+    if (href.includes('/git/refs/heads/'))
+      return new Response('{}', { status: 200 })
     throw new Error(`unexpected ${href}`)
-  }) as unknown as typeof fetch
+  })
 
   const waits: number[] = []
   const clip = {
     dirPath: 'clips/pending/2026/10/x',
     metadata: { clip_id: 'ID1', content_sha256: 'a'.repeat(64), title: 'T' },
-    files: { 'a/index.md': '1', 'a/source.html': '2', 'a/metadata.json': '3', 'a/state.json': '4' },
+    files: {
+      'a/index.md': '1',
+      'a/source.html': '2',
+      'a/metadata.json': '3',
+      'a/state.json': '4',
+    },
     assetFiles: {},
   } as unknown as Parameters<typeof commitClip>[1]['clip']
 
-  await commitClip({ token: 't', owner: 'o', repo: 'r' }, { branch: 'main', clip }, options(waits))
+  await commitClip(
+    { token: 't', owner: 'o', repo: 'r' },
+    { branch: 'main', clip },
+    options(waits),
+  )
 
   expect(maxInFlight).toBe(1)
   expect(blobCalls).toBe(5)

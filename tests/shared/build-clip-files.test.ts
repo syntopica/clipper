@@ -1,8 +1,8 @@
-import { readFileSync } from 'node:fs'
 import { load } from 'js-yaml'
+import { readFileSync } from 'node:fs'
 import { buildClipFiles } from '../../src/shared/build-clip-files'
-import { sha256Hex } from '../../src/shared/sha256-hex'
 import { normalizeMarkdown } from '../../src/shared/normalize-markdown'
+import { sha256Hex } from '../../src/shared/sha256-hex'
 
 const input = {
   clipId: '01J3ABCDEF123456789ABCDEFG',
@@ -44,7 +44,10 @@ test('content_sha256 covers the normalized body only, not the frontmatter', asyn
   const expected = await sha256Hex(normalizeMarkdown(input.markdown))
   expect(clip.metadata.content_sha256).toBe(expected)
 
-  const later = await buildClipFiles({ ...input, clippedAt: '2027-01-01T00:00:00Z' })
+  const later = await buildClipFiles({
+    ...input,
+    clippedAt: '2027-01-01T00:00:00Z',
+  })
   expect(later.metadata.content_sha256).toBe(expected)
 })
 
@@ -59,7 +62,9 @@ test('index.md is frontmatter followed by the normalized body', async () => {
   const indexMd = clip.files[`${clip.dirPath}/index.md`] as string
   const [frontmatter, rest] = indexMd.replace(/^---\n/, '').split('\n---\n')
 
-  expect((load(frontmatter as string) as { title: string }).title).toBe('Agents are just tools')
+  expect((load(frontmatter as string) as { title: string }).title).toBe(
+    'Agents are just tools',
+  )
   expect(rest).toBe(`\n${normalizeMarkdown(input.markdown)}`)
 })
 
@@ -81,7 +86,10 @@ test('rejects a clip whose markdown exceeds the cap', async () => {
 })
 
 test('drops an oversized source.html instead of throwing, keeping the markdown', async () => {
-  const clip = await buildClipFiles({ ...input, sourceHtml: '<p>' + 'x'.repeat(1_000_000) + '</p>' })
+  const clip = await buildClipFiles({
+    ...input,
+    sourceHtml: '<p>' + 'x'.repeat(1_000_000) + '</p>',
+  })
 
   expect(clip.metadata.snapshot_mode).toBe('omitted')
   expect(Object.keys(clip.files).sort()).toEqual([
@@ -114,20 +122,34 @@ test('a site-specific extraction is recorded as such', async () => {
 
 test('stored images are committed under assets/ and the markdown points at them; the rest keep their URL', async () => {
   const assets = {
-    files: [{ urls: ['https://cdn.example/a.png'], fileName: '01-abcdef12.webp', bytes: new Uint8Array([1, 2, 3]).buffer }],
+    files: [
+      {
+        urls: ['https://cdn.example/a.png'],
+        fileName: '01-abcdef12.webp',
+        bytes: new Uint8Array([1, 2, 3]).buffer,
+      },
+    ],
     failures: ['https://cdn.example/b.png: HTTP 404'],
   }
-  const markdown = '# Title\n\n![a](https://cdn.example/a.png)\n\n![b](https://cdn.example/b.png)\n'
+  const markdown =
+    '# Title\n\n![a](https://cdn.example/a.png)\n\n![b](https://cdn.example/b.png)\n'
   const clip = await buildClipFiles({ ...input, markdown, assets })
 
-  expect(Object.keys(clip.assetFiles)).toEqual([`${clip.dirPath}/assets/01-abcdef12.webp`])
+  expect(Object.keys(clip.assetFiles)).toEqual([
+    `${clip.dirPath}/assets/01-abcdef12.webp`,
+  ])
   const body = clip.files[`${clip.dirPath}/index.md`]!.split('---\n').at(-1)!
   expect(body).toContain('![a](assets/01-abcdef12.webp)')
   expect(body).toContain('![b](https://cdn.example/b.png)')
   expect(clip.metadata.asset_count).toBe(1)
-  expect(clip.metadata.asset_failures).toEqual(['https://cdn.example/b.png: HTTP 404'])
-  const committed = '# Title\n\n![a](assets/01-abcdef12.webp)\n\n![b](https://cdn.example/b.png)\n'
-  expect(clip.metadata.content_sha256).toBe(await sha256Hex(normalizeMarkdown(committed)))
+  expect(clip.metadata.asset_failures).toEqual([
+    'https://cdn.example/b.png: HTTP 404',
+  ])
+  const committed =
+    '# Title\n\n![a](assets/01-abcdef12.webp)\n\n![b](https://cdn.example/b.png)\n'
+  expect(clip.metadata.content_sha256).toBe(
+    await sha256Hex(normalizeMarkdown(committed)),
+  )
 })
 
 test('a clip without assets commits no asset files and records none', async () => {

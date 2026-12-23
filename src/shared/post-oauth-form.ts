@@ -1,9 +1,15 @@
 // GitHub's OAuth endpoints answer in form-urlencoded unless asked otherwise, so
 // every caller sets `accept: application/json` and reads JSON back.
-export async function postOauthForm(url: string, fields: Record<string, string>): Promise<unknown> {
+export async function postOauthForm(
+  url: string,
+  fields: Record<string, string>,
+): Promise<unknown> {
   const response = await fetch(url, {
     method: 'POST',
-    headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded' },
+    headers: {
+      accept: 'application/json',
+      'content-type': 'application/x-www-form-urlencoded',
+    },
     body: new URLSearchParams(fields).toString(),
   })
   if (!response.ok) {

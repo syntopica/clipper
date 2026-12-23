@@ -1,6 +1,8 @@
 // Only used to label the options page with the account that authorized. A failure
 // here must never fail the sign-in, so callers treat null as "unknown account".
-export async function fetchGithubLogin(accessToken: string): Promise<string | null> {
+export async function fetchGithubLogin(
+  accessToken: string,
+): Promise<string | null> {
   try {
     const response = await fetch('https://api.github.com/user', {
       headers: {

@@ -1,7 +1,7 @@
-import { installChromeMock } from '../chrome-mock'
 import { reportFailure } from '../../src/background/report-failure'
+import { installChromeMock } from '../chrome-mock'
 
-function flush(): Promise<void> {
+async function flush(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 0))
 }
 
@@ -14,7 +14,10 @@ test('sets the action title to the failure reason so a hover explains it', async
 
 test('opens the options page on a settings-or-token failure', async () => {
   const mock = installChromeMock()
-  reportFailure('clip failed', new Error('no GitHub token on this device - open the options page'))
+  reportFailure(
+    'clip failed',
+    new Error('no GitHub token on this device - open the options page'),
+  )
   await flush()
   expect(mock.openOptionsPageCalls).toHaveLength(1)
 })

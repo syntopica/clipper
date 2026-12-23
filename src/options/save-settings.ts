@@ -1,18 +1,19 @@
+import { parseHostnameList } from '../shared/parse-hostname-list'
 import { setCaptureToken } from '../shared/set-capture-token'
-import { grantCaptureOrigin } from './grant-capture-origin'
 import { setSettings } from '../shared/set-settings'
 import { SettingsSchema } from '../shared/settings-schema'
 import { field } from './field'
+import { grantCaptureOrigin } from './grant-capture-origin'
 import { say } from './say'
 import { textArea } from './text-area'
-import { parseHostnameList } from '../shared/parse-hostname-list'
 
 export async function saveSettings(): Promise<void> {
   const denylisted = parseHostnameList(textArea('denylistedHostnames').value)
   const privateHosts = parseHostnameList(textArea('privateHostnames').value)
   for (const list of [denylisted, privateHosts]) {
     if (!list.ok) {
-      return say(`Saved nothing: not a bare hostname: ${list.invalid.join(', ')}`)
+      say(`Saved nothing: not a bare hostname: ${list.invalid.join(', ')}`)
+      return
     }
   }
   const parsed = SettingsSchema.safeParse({
@@ -26,16 +27,18 @@ export async function saveSettings(): Promise<void> {
     privateHostnames: privateHosts.ok ? privateHosts.hostnames : [],
   })
   if (!parsed.success) {
-    return say(
+    say(
       'Owner, repo, branch and machine name are required; the capture origin must be a URL.',
     )
+    return
   }
   if (parsed.data.captureServiceOrigin !== null) {
     const granted = await grantCaptureOrigin(parsed.data.captureServiceOrigin)
     if (!granted) {
-      return say(
+      say(
         'Saved nothing: without permission for that origin the capture service is unreachable.',
       )
+      return
     }
   }
   await setSettings(parsed.data)

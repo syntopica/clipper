@@ -6,9 +6,11 @@ export function normalizeUrl(url: string): string {
   parsed.hash = ''
   parsed.username = ''
   parsed.password = ''
-  for (const key of [...parsed.searchParams.keys()]) {
+  // Copied first: deleting while iterating the live keys skips entries.
+  for (const key of Array.from(parsed.searchParams.keys())) {
     const isTracking =
-      TRACKING_PREFIXES.some((prefix) => key.startsWith(prefix)) || TRACKING_KEYS.includes(key)
+      TRACKING_PREFIXES.some((prefix) => key.startsWith(prefix)) ||
+      TRACKING_KEYS.includes(key)
     if (isTracking) parsed.searchParams.delete(key)
   }
   return parsed.toString().replace(/\?$/, '')

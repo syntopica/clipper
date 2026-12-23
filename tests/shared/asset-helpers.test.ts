@@ -3,7 +3,8 @@ import { mapWithConcurrency } from '../../src/shared/map-with-concurrency'
 import { rewriteImageReferences } from '../../src/shared/rewrite-image-references'
 
 test('an image reference is pointed at its committed file, a link to the same URL is not', () => {
-  const markdown = '![a](https://cdn.example/a.png)\n\n[full size](https://cdn.example/a.png)\n\n![b](https://cdn.example/b.png "B")'
+  const markdown =
+    '![a](https://cdn.example/a.png)\n\n[full size](https://cdn.example/a.png)\n\n![b](https://cdn.example/b.png "B")'
   const paths = new Map([
     ['https://cdn.example/a.png', 'assets/01-aaaaaaaa.webp'],
     ['https://cdn.example/b.png', 'assets/02-bbbbbbbb.webp'],
@@ -16,14 +17,21 @@ test('an image reference is pointed at its committed file, a link to the same UR
 test('a URL with parentheses and regex metacharacters is matched literally', () => {
   const url = 'https://upload.example/Foo_(bar).jpg?w=1+2'
   const markdown = `![x](${url}) and ![y](https://upload.example/Foo_(bar)Xjpg?w=1+2)`
-  expect(rewriteImageReferences(markdown, new Map([[url, 'assets/01-x.webp']]))).toBe(
+  expect(
+    rewriteImageReferences(markdown, new Map([[url, 'assets/01-x.webp']])),
+  ).toBe(
     '![x](assets/01-x.webp) and ![y](https://upload.example/Foo_(bar)Xjpg?w=1+2)',
   )
 })
 
 test('a URL that only prefixes another is not rewritten inside it', () => {
   const markdown = '![x](https://cdn.example/a.png?w=2)'
-  expect(rewriteImageReferences(markdown, new Map([['https://cdn.example/a.png', 'assets/01-x.webp']]))).toBe(markdown)
+  expect(
+    rewriteImageReferences(
+      markdown,
+      new Map([['https://cdn.example/a.png', 'assets/01-x.webp']]),
+    ),
+  ).toBe(markdown)
 })
 
 test('binary content becomes base64, megabytes included', () => {
@@ -35,13 +43,17 @@ test('binary content becomes base64, megabytes included', () => {
 test('at most `limit` tasks run at once, and results keep input order', async () => {
   let inFlight = 0
   let maxInFlight = 0
-  const results = await mapWithConcurrency([5, 1, 4, 2, 3, 0], 4, async (value) => {
-    inFlight += 1
-    maxInFlight = Math.max(maxInFlight, inFlight)
-    await new Promise((resolve) => setTimeout(resolve, value))
-    inFlight -= 1
-    return value * 10
-  })
+  const results = await mapWithConcurrency(
+    [5, 1, 4, 2, 3, 0],
+    4,
+    async (value) => {
+      inFlight += 1
+      maxInFlight = Math.max(maxInFlight, inFlight)
+      await new Promise((resolve) => setTimeout(resolve, value))
+      inFlight -= 1
+      return value * 10
+    },
+  )
   expect(results).toEqual([50, 10, 40, 20, 30, 0])
   expect(maxInFlight).toBe(4)
 })

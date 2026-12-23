@@ -27,12 +27,16 @@ export async function handleCapturedPage(
   }
 
   const settings = await getSettings()
-  if (!settings) throw new Error('settings are incomplete - open the options page')
+  if (!settings)
+    throw new Error('settings are incomplete - open the options page')
   if (isDenylistedHostname(hostname, settings.denylistedHostnames)) {
     throw new Error(`refusing to clip a host on your denylist: ${hostname}`)
   }
   const token = await getAccessToken()
-  if (!token) throw new Error('not signed in to GitHub on this device - open the options page')
+  if (!token)
+    throw new Error(
+      'not signed in to GitHub on this device - open the options page',
+    )
   const assets = await loadAssets()
 
   const clip = await buildClipFiles({
@@ -44,7 +48,9 @@ export async function handleCapturedPage(
     extractor: payload.extractor,
     siteExtractor: payload.siteExtractor,
     page: payload.page,
-    sensitivity: matchesHostnameList(hostname, settings.privateHostnames) ? 'private' : 'public',
+    sensitivity: matchesHostnameList(hostname, settings.privateHostnames)
+      ? 'private'
+      : 'public',
     clippedAt: job.clippedAt,
     clippedFrom: settings.machineName,
     extensionVersion: chrome.runtime.getManifest().version,

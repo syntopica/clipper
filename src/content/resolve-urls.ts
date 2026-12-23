@@ -4,7 +4,11 @@
 // Turndown as-is and then renders on github.com as a link to the wrong
 // place, which is worse than a broken one - resolve every href/src/srcset
 // against the page's baseURI before the html reaches Turndown.
-function resolveAttribute(element: Element, attribute: string, baseUri: string): void {
+function resolveAttribute(
+  element: Element,
+  attribute: string,
+  baseUri: string,
+): void {
   const value = element.getAttribute(attribute)
   if (!value) return
   try {

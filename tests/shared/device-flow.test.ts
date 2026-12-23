@@ -1,6 +1,6 @@
-import { installConfiguredChromeMock } from '../install-configured-chrome-mock'
 import { pollForCredential } from '../../src/shared/poll-for-credential'
 import { requestDeviceCode } from '../../src/shared/request-device-code'
+import { installConfiguredChromeMock } from '../install-configured-chrome-mock'
 
 const deviceCode = {
   device_code: 'dc',
@@ -17,13 +17,14 @@ beforeEach(() => {
 function answerWith(bodies: unknown[]): { calls: string[] } {
   const calls: string[] = []
   let index = 0
-  globalThis.fetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
-    calls.push(String(init?.body ?? ''))
-    void url
-    const body = bodies[Math.min(index, bodies.length - 1)]
-    index += 1
-    return new Response(JSON.stringify(body), { status: 200 })
-  }) as unknown as typeof fetch
+  globalThis.fetch = vi.fn(
+    async (_url: string | URL | Request, init?: RequestInit) => {
+      calls.push(String(init?.body ?? ''))
+      const body = bodies[Math.min(index, bodies.length - 1)]
+      index += 1
+      return new Response(JSON.stringify(body), { status: 200 })
+    },
+  )
   return { calls }
 }
 
@@ -45,7 +46,11 @@ test('polling keeps going while the user has not authorized yet', async () => {
   const fetched = answerWith([
     { error: 'authorization_pending' },
     { error: 'authorization_pending' },
-    { access_token: 'ghu_example', expires_in: 28800, refresh_token: 'ghr_example' },
+    {
+      access_token: 'ghu_example',
+      expires_in: 28800,
+      refresh_token: 'ghr_example',
+    },
   ])
 
   const credential = await pollForCredential(deviceCode)
@@ -54,7 +59,9 @@ test('polling keeps going while the user has not authorized yet', async () => {
   expect(credential.refreshToken).toBe('ghr_example')
   expect(credential.expiresAt).toBeGreaterThan(Date.now())
   expect(fetched.calls).toHaveLength(3)
-  expect(fetched.calls.every((body) => !body.includes('client_secret'))).toBe(true)
+  expect(fetched.calls.every((body) => !body.includes('client_secret'))).toBe(
+    true,
+  )
 })
 
 test('a grant without expiry is stored as a credential that never needs refreshing', async () => {
@@ -79,8 +86,13 @@ test('an expired device code ends the poll instead of looping forever', async ()
 })
 
 test('slow_down raises the interval instead of aborting', async () => {
-  const fetched = answerWith([{ error: 'slow_down', interval: 0 }, { access_token: 'ghu_example' }])
+  const fetched = answerWith([
+    { error: 'slow_down', interval: 0 },
+    { access_token: 'ghu_example' },
+  ])
 
-  await expect(pollForCredential(deviceCode)).resolves.toMatchObject({ accessToken: 'ghu_example' })
+  await expect(pollForCredential(deviceCode)).resolves.toMatchObject({
+    accessToken: 'ghu_example',
+  })
   expect(fetched.calls).toHaveLength(2)
 })

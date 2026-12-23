@@ -31,7 +31,9 @@ export async function buildCapturedPayload(
   // extraction branch reads innerHTML straight off the live DOM and keeps
   // relative urls as authored, so only those need resolving here.
   const resolvedHtml =
-    extracted.extractor === 'defuddle' ? extracted.html : resolveUrls(extracted.html, doc.baseURI)
+    extracted.extractor === 'defuddle'
+      ? extracted.html
+      : resolveUrls(extracted.html, doc.baseURI)
   const cleanExtracted = sanitizeHtml(pinImageSources(resolvedHtml, doc))
 
   const wholePage = sanitizeHtml(doc.documentElement.outerHTML)

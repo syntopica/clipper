@@ -17,7 +17,10 @@ import { forgetCachedStatus } from './forget-cached-status'
  * worse trade. A machine with no capture token lands here too, and keeps
  * clipping.
  */
-export async function reportClipToService(url: string, clipDir: string): Promise<void> {
+export async function reportClipToService(
+  url: string,
+  clipDir: string,
+): Promise<void> {
   try {
     const token = await getCaptureToken()
     if (token === null) return
@@ -25,6 +28,9 @@ export async function reportClipToService(url: string, clipDir: string): Promise
     await pushClipState(token, captureId, 'captured', clipDir)
     await forgetCachedStatus(url)
   } catch (error) {
-    console.warn('brain clipper: could not tell the capture service about the clip', error)
+    console.warn(
+      'brain clipper: could not tell the capture service about the clip',
+      error,
+    )
   }
 }

@@ -10,11 +10,13 @@
 // `image-set(`, `src(` and `@import`, which load a URL without `url(`.
 export function keepSvgAttribute(name: string, value: string): boolean {
   const lowered = name.toLowerCase()
-  if (lowered === 'href' || lowered.endsWith(':href')) return value.trim().startsWith('#')
+  if (lowered === 'href' || lowered.endsWith(':href'))
+    return value.trim().startsWith('#')
   if (value.includes('\\')) return false
   if (/image-set\s*\(|(?:^|[^-\w])src\s*\(|@import/i.test(value)) return false
   for (const opening of value.matchAll(/url\s*\(\s*(['"]?)\s*/gi)) {
-    if (value.charAt((opening.index ?? 0) + opening[0].length) !== '#') return false
+    if (value.charAt((opening.index ?? 0) + opening[0].length) !== '#')
+      return false
   }
   return true
 }

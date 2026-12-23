@@ -444,7 +444,8 @@ it does not merge them.
 
 ```bash
 pnpm test        # Vitest, jsdom
-pnpm typecheck   # tsc --noEmit
+pnpm type-check  # tsc --noEmit
 pnpm build       # esbuild -> dist/, load unpacked from there
+pnpm check:ci    # the full gate: all of the above plus lint, format, knip, audit
 pnpm e2e         # builds, then drives dist/ in Playwright's Chromium
 ```

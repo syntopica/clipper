@@ -12,7 +12,10 @@ export function displayedImageByUrl(doc: Document): Map<string, string> {
   for (const image of doc.images) {
     const displayed = image.currentSrc || image.src
     if (!displayed) continue
-    const keys = [image.src, ...srcsetUrls(image.getAttribute('srcset') ?? '', doc.baseURI)]
+    const keys = [
+      image.src,
+      ...srcsetUrls(image.getAttribute('srcset') ?? '', doc.baseURI),
+    ]
     for (const key of keys) if (key) map.set(imageUrlKey(key), displayed)
   }
   return map

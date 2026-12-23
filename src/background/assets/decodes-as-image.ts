@@ -8,7 +8,8 @@ import { fitsDecodeCap } from './fits-decode-cap'
 // container understated its size.
 export async function decodesAsImage(
   blob: Blob,
-  decode: (blob: Blob) => Promise<ImageBitmap> = (value) => createImageBitmap(value),
+  decode: (blob: Blob) => Promise<ImageBitmap> = async (value) =>
+    createImageBitmap(value),
 ): Promise<boolean> {
   try {
     const bitmap = await decode(blob)

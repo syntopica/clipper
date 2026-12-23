@@ -30,11 +30,21 @@ export function gifDimensions(bytes: Uint8Array): ImageDimensions | null {
     if (introducer !== 0x2c) return null
     if (offset + 10 > bytes.length) break
     frames += 1
-    totalPixels += view.getUint16(offset + 5, true) * view.getUint16(offset + 7, true)
-    width = Math.max(width, view.getUint16(offset + 1, true) + view.getUint16(offset + 5, true))
-    height = Math.max(height, view.getUint16(offset + 3, true) + view.getUint16(offset + 7, true))
+    totalPixels +=
+      view.getUint16(offset + 5, true) * view.getUint16(offset + 7, true)
+    width = Math.max(
+      width,
+      view.getUint16(offset + 1, true) + view.getUint16(offset + 5, true),
+    )
+    height = Math.max(
+      height,
+      view.getUint16(offset + 3, true) + view.getUint16(offset + 7, true),
+    )
     const frameFlags = bytes[offset + 9] as number
-    const next = skipGifSubBlocks(bytes, offset + 11 + (frameFlags & 0x80 ? 3 * 2 ** ((frameFlags & 7) + 1) : 0))
+    const next = skipGifSubBlocks(
+      bytes,
+      offset + 11 + (frameFlags & 0x80 ? 3 * 2 ** ((frameFlags & 7) + 1) : 0),
+    )
     if (next === null) break
     offset = next
   }

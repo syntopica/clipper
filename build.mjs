@@ -4,7 +4,8 @@ import { manifestPublicKey } from './scripts/manifest-public-key.mjs'
 
 const define = {
   DEFUDDLE_VERSION: JSON.stringify(
-    JSON.parse(await readFile('node_modules/defuddle/package.json', 'utf8')).version,
+    JSON.parse(await readFile('node_modules/defuddle/package.json', 'utf8'))
+      .version,
   ),
 }
 
@@ -21,7 +22,11 @@ await build({
 })
 
 await build({
-  entryPoints: ['src/options/options.ts', 'src/popup/popup.ts', 'src/offscreen/offscreen.ts'],
+  entryPoints: [
+    'src/options/options.ts',
+    'src/popup/popup.ts',
+    'src/offscreen/offscreen.ts',
+  ],
   outdir: 'dist',
   outbase: 'src',
   bundle: true,

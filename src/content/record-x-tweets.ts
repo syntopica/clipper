@@ -2,7 +2,7 @@ import { X_GRAPHQL_MESSAGE_SOURCE } from '../shared/x-graphql-message-source'
 import { extractXTweets } from './extract-x-tweets'
 import { xTweetStash } from './x-tweet-stash'
 
-interface RelayedMessage {
+type RelayedMessage = {
   source?: unknown
   body?: unknown
 }
@@ -16,7 +16,11 @@ interface RelayedMessage {
  */
 export function recordXTweets(data: unknown): void {
   const message = data as RelayedMessage
-  if (message?.source !== X_GRAPHQL_MESSAGE_SOURCE || typeof message.body !== 'string') return
+  if (
+    message?.source !== X_GRAPHQL_MESSAGE_SOURCE ||
+    typeof message.body !== 'string'
+  )
+    return
 
   let parsed: unknown
   try {

@@ -1,5 +1,5 @@
-import { GithubRequestError } from './github-request-error'
 import { githubFetch, type GithubContext } from './github-fetch'
+import { GithubRequestError } from './github-request-error'
 
 export async function createTree(
   context: GithubContext,
@@ -10,7 +10,12 @@ export async function createTree(
     method: 'POST',
     body: JSON.stringify({
       base_tree: baseTreeSha,
-      tree: entries.map((entry) => ({ path: entry.path, mode: '100644', type: 'blob', sha: entry.sha })),
+      tree: entries.map((entry) => ({
+        path: entry.path,
+        mode: '100644',
+        type: 'blob',
+        sha: entry.sha,
+      })),
     }),
   })
   if (!response.ok) throw new GithubRequestError('tree creation', response)

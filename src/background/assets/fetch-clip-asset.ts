@@ -22,13 +22,21 @@ export async function fetchClipAsset(
     const vetted = vetAssetUrl(url)
     if (!vetted.ok) return vetted
     if (!(await hasPermission(vetted.value.origin))) {
-      return { ok: false, reason: `no host permission for ${vetted.value.origin}` }
+      return {
+        ok: false,
+        reason: `no host permission for ${vetted.value.origin}`,
+      }
     }
     const deadline = AbortSignal.timeout(LIMITS.IMAGE_FETCH_TIMEOUT_MS)
-    const fetched = await fetchVettedAsset(url, (input, init) => fetchImpl(input, { ...init, signal: deadline }))
+    const fetched = await fetchVettedAsset(url, async (input, init) =>
+      fetchImpl(input, { ...init, signal: deadline }),
+    )
     if (!fetched.ok) return fetched
     return await prepareImageAsset(fetched.value, processors)
   } catch (error) {
-    return { ok: false, reason: error instanceof Error ? error.message : String(error) }
+    return {
+      ok: false,
+      reason: error instanceof Error ? error.message : String(error),
+    }
   }
 }

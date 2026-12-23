@@ -19,14 +19,18 @@ test('files tweets from a relayed response into the stash', () => {
 })
 
 test('a shorter later text never overwrites a longer one', () => {
-  recordXTweets(message({ rest_id: '1', legacy: { full_text: 'the full note text' } }))
+  recordXTweets(
+    message({ rest_id: '1', legacy: { full_text: 'the full note text' } }),
+  )
   recordXTweets(message({ rest_id: '1', legacy: { full_text: 'the full…' } }))
   expect(xTweetStash().get('1')?.text).toBe('the full note text')
 })
 
 test('a longer later text does overwrite a shorter one', () => {
   recordXTweets(message({ rest_id: '1', legacy: { full_text: 'the full…' } }))
-  recordXTweets(message({ rest_id: '1', legacy: { full_text: 'the full note text' } }))
+  recordXTweets(
+    message({ rest_id: '1', legacy: { full_text: 'the full note text' } }),
+  )
   expect(xTweetStash().get('1')?.text).toBe('the full note text')
 })
 

@@ -5,7 +5,7 @@ export async function mapWithConcurrency<T, R>(
   limit: number,
   task: (item: T) => Promise<R>,
 ): Promise<R[]> {
-  const results: R[] = new Array(items.length)
+  const results = Array.from<R>({ length: items.length })
   let next = 0
   const run = async (): Promise<void> => {
     while (next < items.length) {

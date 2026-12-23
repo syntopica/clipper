@@ -1,4 +1,4 @@
-interface ClipPathInput {
+type ClipPathInput = {
   clippedAt: string
   dirName: string
 }

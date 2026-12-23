@@ -11,14 +11,19 @@ export async function pushClipState(
   clipDir: string,
 ): Promise<void> {
   const origin = await captureServiceOrigin()
-  if (origin === null) throw new Error('no capture service is configured - open the options page')
-  const response = await fetch(`${origin}/api/captures/${encodeURIComponent(captureId)}`, {
-    method: 'PATCH',
-    headers: {
-      authorization: `Bearer ${token}`,
-      'content-type': 'application/json',
+  if (origin === null)
+    throw new Error('no capture service is configured - open the options page')
+  const response = await fetch(
+    `${origin}/api/captures/${encodeURIComponent(captureId)}`,
+    {
+      method: 'PATCH',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ state, clip_dir: clipDir }),
     },
-    body: JSON.stringify({ state, clip_dir: clipDir }),
-  })
-  if (!response.ok) throw new Error(`pushing the clip state returned ${response.status}`)
+  )
+  if (!response.ok)
+    throw new Error(`pushing the clip state returned ${response.status}`)
 }

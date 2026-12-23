@@ -4,9 +4,13 @@ import { captureServiceOrigin } from './capture-service-origin'
 // holds it. Idempotent on the normalized URL: a URL already there returns its
 // existing id rather than a second row, which is what makes this safe to call
 // after every clip, including a deliberate re-capture of the same page.
-export async function recordCapture(token: string, url: string): Promise<string> {
+export async function recordCapture(
+  token: string,
+  url: string,
+): Promise<string> {
   const origin = await captureServiceOrigin()
-  if (origin === null) throw new Error('no capture service is configured - open the options page')
+  if (origin === null)
+    throw new Error('no capture service is configured - open the options page')
   const response = await fetch(`${origin}/api/capture`, {
     method: 'POST',
     headers: {
@@ -19,9 +23,11 @@ export async function recordCapture(token: string, url: string): Promise<string>
       captured_at: new Date().toISOString(),
     }),
   })
-  if (!response.ok) throw new Error(`recording the capture returned ${response.status}`)
+  if (!response.ok)
+    throw new Error(`recording the capture returned ${response.status}`)
   const body = (await response.json()) as { data?: { capture_id?: string } }
   const captureId = body.data?.capture_id
-  if (captureId === undefined) throw new Error('the service returned no capture id')
+  if (captureId === undefined)
+    throw new Error('the service returned no capture id')
   return captureId
 }

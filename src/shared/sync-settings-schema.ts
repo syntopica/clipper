@@ -25,5 +25,3 @@ export const SyncSettingsSchema = z.object({
   // a private host is clipped, a denylisted one is not.
   privateHostnames: z.array(HostnameEntrySchema).default([]),
 })
-
-export type SyncSettings = z.infer<typeof SyncSettingsSchema>

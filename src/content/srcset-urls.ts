@@ -4,6 +4,8 @@ import { resolveUrlOrNull } from './resolve-url-or-null'
 export function srcsetUrls(srcset: string, baseUri: string): string[] {
   return srcset
     .split(',')
-    .map((candidate) => resolveUrlOrNull(candidate.trim().split(/\s+/)[0] ?? null, baseUri))
+    .map((candidate) =>
+      resolveUrlOrNull(candidate.trim().split(/\s+/)[0] ?? null, baseUri),
+    )
     .filter((url): url is string => url !== null)
 }

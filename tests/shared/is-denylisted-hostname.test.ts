@@ -1,5 +1,5 @@
-import { isDenylistedHostname } from '../../src/shared/is-denylisted-hostname'
 import { DENYLISTED_HOSTNAMES } from '../../src/shared/denylisted-hostnames'
+import { isDenylistedHostname } from '../../src/shared/is-denylisted-hostname'
 
 test('refuses an exact match from the starting list', () => {
   const hostname = DENYLISTED_HOSTNAMES[0]

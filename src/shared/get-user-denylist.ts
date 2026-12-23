@@ -6,6 +6,8 @@ import { SyncSettingsSchema } from './sync-settings-schema'
 // so it must treat every host as blocked.
 export async function getUserDenylist(): Promise<string[] | null> {
   const stored = await chrome.storage.sync.get(['denylistedHostnames'])
-  const parsed = SyncSettingsSchema.shape.denylistedHostnames.safeParse(stored.denylistedHostnames)
+  const parsed = SyncSettingsSchema.shape.denylistedHostnames.safeParse(
+    stored['denylistedHostnames'],
+  )
   return parsed.success ? parsed.data : null
 }

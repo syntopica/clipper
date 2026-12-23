@@ -14,7 +14,8 @@ export async function signIn(): Promise<void> {
   try {
     await githubAppClientId()
   } catch {
-    return say('No GitHub App client id is configured - fill it in above and save.')
+    say('No GitHub App client id is configured - fill it in above and save.')
+    return
   }
 
   const button = element('signIn') as HTMLButtonElement

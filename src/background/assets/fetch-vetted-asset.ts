@@ -1,5 +1,5 @@
-import type { AssetResult } from './asset-result'
 import { LIMITS } from '../../shared/limits'
+import type { AssetResult } from './asset-result'
 import { MAX_ASSET_REDIRECTS } from './max-asset-redirects'
 import { readCappedBody } from './read-capped-body'
 import { vetAssetUrl } from './vet-asset-url'
@@ -22,17 +22,31 @@ export async function fetchVettedAsset(
     if (!vetted.ok) return vetted
     let response: Response
     try {
-      response = await fetchImpl(vetted.value.href, { credentials: 'omit', redirect: 'manual' })
+      response = await fetchImpl(vetted.value.href, {
+        credentials: 'omit',
+        redirect: 'manual',
+      })
     } catch (error) {
-      return { ok: false, reason: `fetch failed: ${error instanceof Error ? error.message : String(error)}` }
+      return {
+        ok: false,
+        reason: `fetch failed: ${error instanceof Error ? error.message : String(error)}`,
+      }
     }
     if (response.type === 'opaqueredirect') {
-      return { ok: false, reason: 'redirect target hidden by the browser, not followed' }
+      return {
+        ok: false,
+        reason: 'redirect target hidden by the browser, not followed',
+      }
     }
     if (response.status >= 300 && response.status < 400) {
       const location = response.headers.get('location')
-      if (location === null) return { ok: false, reason: `redirect ${response.status} without a location` }
-      if (hop >= MAX_ASSET_REDIRECTS) return { ok: false, reason: 'too many redirects' }
+      if (location === null)
+        return {
+          ok: false,
+          reason: `redirect ${response.status} without a location`,
+        }
+      if (hop >= MAX_ASSET_REDIRECTS)
+        return { ok: false, reason: 'too many redirects' }
       vetted = vetAssetUrl(location, vetted.value.href)
       continue
     }

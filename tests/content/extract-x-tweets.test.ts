@@ -21,7 +21,9 @@ function envelope(tweets: unknown[]): unknown {
 
 const user = {
   user_results: {
-    result: { legacy: { screen_name: 'iamcamengland', name: 'Cameron England' } },
+    result: {
+      legacy: { screen_name: 'iamcamengland', name: 'Cameron England' },
+    },
   },
 }
 
@@ -36,7 +38,12 @@ test('finds a plain tweet and expands its t.co urls', () => {
           created_at: 'Wed Apr 17 13:30:12 +0000 2026',
           lang: 'en',
           entities: {
-            urls: [{ url: 'https://t.co/abc', expanded_url: 'https://example.com/post' }],
+            urls: [
+              {
+                url: 'https://t.co/abc',
+                expanded_url: 'https://example.com/post',
+              },
+            ],
           },
         },
       },
@@ -76,7 +83,9 @@ test('prefers the full note text over the truncated preview', () => {
       },
     ]),
   )
-  expect(tweets[0]?.text).toBe('the whole long-form text, well past the preview cut')
+  expect(tweets[0]?.text).toBe(
+    'the whole long-form text, well past the preview cut',
+  )
   expect(tweets[0]?.inReplyToId).toBe('100')
 })
 
@@ -109,7 +118,11 @@ test('unwraps TweetWithVisibilityResults and ignores non-tweet objects', () => {
     ]),
   )
   expect(tweets).toHaveLength(1)
-  expect(tweets[0]).toMatchObject({ id: '103', text: 'wrapped', authorHandle: null })
+  expect(tweets[0]).toMatchObject({
+    id: '103',
+    text: 'wrapped',
+    authorHandle: null,
+  })
 })
 
 test('returns nothing for non-graphql json', () => {

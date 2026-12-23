@@ -2,7 +2,10 @@
 // width, or the highest `x` density, a bare URL counting as `1x`. Null when
 // nothing in it resolves. Commas inside a URL are not handled - the srcset
 // grammar makes them ambiguous, and they are rare enough to fall back on `src`.
-export function largestSrcsetCandidate(srcset: string, baseUri: string): string | null {
+export function largestSrcsetCandidate(
+  srcset: string,
+  baseUri: string,
+): string | null {
   let best: { url: string; size: number } | null = null
   for (const candidate of srcset.split(',')) {
     const [rawUrl, descriptor = '1x'] = candidate.trim().split(/\s+/)

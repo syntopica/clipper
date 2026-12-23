@@ -20,8 +20,21 @@ export async function prepareRasterImage(
   } catch {
     return { ok: false, reason: 'does not decode as an image' }
   }
-  if (kind !== 'other' && !reencoded.resized && reencoded.blob.size >= blob.size) {
-    return { ok: true, value: { bytes: await blob.arrayBuffer(), extension: IMAGE_KIND_EXTENSION[kind] } }
+  if (
+    kind !== 'other' &&
+    !reencoded.resized &&
+    reencoded.blob.size >= blob.size
+  ) {
+    return {
+      ok: true,
+      value: {
+        bytes: await blob.arrayBuffer(),
+        extension: IMAGE_KIND_EXTENSION[kind],
+      },
+    }
   }
-  return { ok: true, value: { bytes: await reencoded.blob.arrayBuffer(), extension: 'webp' } }
+  return {
+    ok: true,
+    value: { bytes: await reencoded.blob.arrayBuffer(), extension: 'webp' },
+  }
 }

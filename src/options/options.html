@@ -2,21 +2,75 @@
 <meta charset="utf-8" />
 <title>brain clipper settings</title>
 <style>
-  body { font: 14px system-ui, sans-serif; margin: 2rem; max-width: 34rem; }
-  fieldset { border: 0; margin: 0; padding: 0; }
-  label { display: block; margin: 0.75rem 0 0.25rem; }
-  input, textarea { width: 100%; padding: 0.4rem; box-sizing: border-box; }
-  input[type='checkbox'] { width: auto; margin: 0 0.4rem 0 0; }
-  .hint { margin: 0.25rem 0 0; color: #555; }
-  textarea { font: 13px ui-monospace, monospace; }
-  .row { display: flex; gap: 0.5rem; margin-top: 1rem; }
-  #authState { margin: 0; }
-  #deviceCode { margin-top: 1rem; padding: 0.75rem; border: 1px solid #ccc; }
-  #userCode { font: 700 1.6rem ui-monospace, monospace; letter-spacing: 0.2em; margin: 0.25rem 0; }
-  #status { margin-top: 1rem; min-height: 1.2em; }
-  #failedJobs { padding-left: 1.2rem; }
-  #failedJobs li { margin: 0.5rem 0; overflow-wrap: anywhere; }
-  #failedJobs button { margin: 0.25rem 0.5rem 0 0; }
+  body {
+    font:
+      14px system-ui,
+      sans-serif;
+    margin: 2rem;
+    max-width: 34rem;
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  label {
+    display: block;
+    margin: 0.75rem 0 0.25rem;
+  }
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.4rem;
+    box-sizing: border-box;
+  }
+  input[type='checkbox'] {
+    width: auto;
+    margin: 0 0.4rem 0 0;
+  }
+  .hint {
+    margin: 0.25rem 0 0;
+    color: #555;
+  }
+  textarea {
+    font:
+      13px ui-monospace,
+      monospace;
+  }
+  .row {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  #authState {
+    margin: 0;
+  }
+  #deviceCode {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+  }
+  #userCode {
+    font:
+      700 1.6rem ui-monospace,
+      monospace;
+    letter-spacing: 0.2em;
+    margin: 0.25rem 0;
+  }
+  #status {
+    margin-top: 1rem;
+    min-height: 1.2em;
+  }
+  #failedJobs {
+    padding-left: 1.2rem;
+  }
+  #failedJobs li {
+    margin: 0.5rem 0;
+    overflow-wrap: anywhere;
+  }
+  #failedJobs button {
+    margin: 0.25rem 0.5rem 0 0;
+  }
 </style>
 <h1>brain clipper</h1>
 
@@ -29,44 +83,60 @@
 <div id="deviceCode" hidden>
   <p>Enter this code on GitHub, then leave this page open:</p>
   <p id="userCode"></p>
-  <p><a id="verificationLink" target="_blank" rel="noreferrer noopener">Open the GitHub page</a></p>
+  <p>
+    <a id="verificationLink" target="_blank" rel="noreferrer noopener"
+      >Open the GitHub page</a
+    >
+  </p>
 </div>
 
 <fieldset id="settings" aria-label="Settings" disabled>
-<label for="owner">Owner</label><input id="owner" />
-<label for="repo">Repo</label><input id="repo" />
-<label for="branch">Branch</label><input id="branch" />
-<label for="githubAppClientId">GitHub App client id</label><input id="githubAppClientId" />
-<label for="captureServiceOrigin">Capture service origin (optional)</label><input id="captureServiceOrigin" placeholder="https://capture.example.com" />
-<label for="machineName">Machine name (recorded as clipped_from, stays on this device)</label>
-<input id="machineName" />
-<label for="captureToken"
-  >Capture token (colours the toolbar icon; leave empty and the icon stays grey)</label
->
-<input id="captureToken" type="password" autocomplete="off" />
-<label for="denylistedHostnames"
-  >Never clip these hosts, or their subdomains - one per line, added to the built-in list of
-  mail, banking and local addresses</label
->
-<textarea id="denylistedHostnames" rows="4" spellcheck="false"></textarea>
-<label for="privateHostnames"
-  >Mark clips from these hosts private (reviewed by hand instead of synthesised) - one per line</label
->
-<textarea id="privateHostnames" rows="4" spellcheck="false"></textarea>
-<label for="downloadImages"
-  ><input id="downloadImages" type="checkbox" />Download images into the clip</label
->
-<p class="hint">Off: clips link to images where they are hosted. On: up to 30 images per clip are fetched
-  from their hosts and committed beside the markdown. Chrome asks once for access to all https sites,
-  because image hosts are only known after a page is clipped. Applies on its own, without Save.</p>
-<div class="row">
-  <button id="save">Save</button>
-</div>
+  <label for="owner">Owner</label><input id="owner" />
+  <label for="repo">Repo</label><input id="repo" />
+  <label for="branch">Branch</label><input id="branch" />
+  <label for="githubAppClientId">GitHub App client id</label
+  ><input id="githubAppClientId" />
+  <label for="captureServiceOrigin">Capture service origin (optional)</label
+  ><input id="captureServiceOrigin" placeholder="https://capture.example.com" />
+  <label for="machineName"
+    >Machine name (recorded as clipped_from, stays on this device)</label
+  >
+  <input id="machineName" />
+  <label for="captureToken"
+    >Capture token (colours the toolbar icon; leave empty and the icon stays
+    grey)</label
+  >
+  <input id="captureToken" type="password" autocomplete="off" />
+  <label for="denylistedHostnames"
+    >Never clip these hosts, or their subdomains - one per line, added to the
+    built-in list of mail, banking and local addresses</label
+  >
+  <textarea id="denylistedHostnames" rows="4" spellcheck="false"></textarea>
+  <label for="privateHostnames"
+    >Mark clips from these hosts private (reviewed by hand instead of
+    synthesised) - one per line</label
+  >
+  <textarea id="privateHostnames" rows="4" spellcheck="false"></textarea>
+  <label for="downloadImages"
+    ><input id="downloadImages" type="checkbox" />Download images into the
+    clip</label
+  >
+  <p class="hint">
+    Off: clips link to images where they are hosted. On: up to 30 images per
+    clip are fetched from their hosts and committed beside the markdown. Chrome
+    asks once for access to all https sites, because image hosts are only known
+    after a page is clipped. Applies on its own, without Save.
+  </p>
+  <div class="row">
+    <button id="save">Save</button>
+  </div>
 </fieldset>
 <p id="status"></p>
 
 <h2>Failed clips</h2>
-<p id="failedJobsEmpty">None. A clip that fails for a reason you have to fix - settings, sign-in, a
-  conflicting clip - waits here instead of being retried.</p>
+<p id="failedJobsEmpty">
+  None. A clip that fails for a reason you have to fix - settings, sign-in, a
+  conflicting clip - waits here instead of being retried.
+</p>
 <ul id="failedJobs"></ul>
 <script src="options.js"></script>

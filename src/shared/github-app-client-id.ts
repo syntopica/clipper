@@ -8,7 +8,9 @@ import { getSettings } from './get-settings'
 export async function githubAppClientId(): Promise<string> {
   const settings = await getSettings()
   if (!settings?.githubAppClientId) {
-    throw new Error('no GitHub App client id is configured - open the options page')
+    throw new Error(
+      'no GitHub App client id is configured - open the options page',
+    )
   }
   return settings.githubAppClientId
 }

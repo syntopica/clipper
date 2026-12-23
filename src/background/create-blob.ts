@@ -1,5 +1,5 @@
-import { GithubRequestError } from './github-request-error'
 import { githubFetch, type GithubContext } from './github-fetch'
+import { GithubRequestError } from './github-request-error'
 
 // Text files go up as utf-8; an image goes up as base64, the only form the
 // blob API accepts binary content in.

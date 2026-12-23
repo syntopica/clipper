@@ -1,4 +1,4 @@
-interface UrlEntity {
+type UrlEntity = {
   url?: unknown
   expanded_url?: unknown
 }
@@ -11,7 +11,11 @@ export function expandTcoUrls(text: string, entityLists: unknown[]): string {
   for (const list of entityLists) {
     if (!Array.isArray(list)) continue
     for (const entity of list as UrlEntity[]) {
-      if (typeof entity?.url !== 'string' || typeof entity.expanded_url !== 'string') continue
+      if (
+        typeof entity?.url !== 'string' ||
+        typeof entity.expanded_url !== 'string'
+      )
+        continue
       expanded = expanded.split(entity.url).join(entity.expanded_url)
     }
   }

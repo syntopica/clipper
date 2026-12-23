@@ -13,7 +13,7 @@ export async function renderFailedJobs(): Promise<void> {
   element('failedJobsEmpty').hidden = failed.length > 0
   for (const job of failed) {
     const row = document.createElement('li')
-    row.dataset.clipId = job.clipId
+    row.dataset['clipId'] = job.clipId
     const title = document.createElement('strong')
     title.textContent = job.payload.page.title || job.payload.url
     const detail = document.createElement('div')
@@ -21,10 +21,10 @@ export async function renderFailedJobs(): Promise<void> {
     const reason = document.createElement('div')
     reason.textContent = job.lastError ?? 'no reason recorded'
     const retry = document.createElement('button')
-    retry.dataset.action = 'retry'
+    retry.dataset['action'] = 'retry'
     retry.textContent = 'Retry'
     const discard = document.createElement('button')
-    discard.dataset.action = 'discard'
+    discard.dataset['action'] = 'discard'
     discard.textContent = 'Discard'
     row.append(title, detail, reason, retry, discard)
     list.append(row)

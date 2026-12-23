@@ -1,8 +1,8 @@
-import { element } from './element'
 import { imagesEnabled } from '../background/assets/images-enabled'
 import { defaultMachineName } from '../shared/default-machine-name'
 import { getCaptureToken } from '../shared/get-capture-token'
 import { getSettings } from '../shared/get-settings'
+import { element } from './element'
 import { field } from './field'
 import { renderAuth } from './render-auth'
 import { renderFailedJobs } from './render-failed-jobs'
@@ -17,10 +17,15 @@ export async function load(): Promise<void> {
   field('branch').value = settings?.branch ?? 'main'
   field('githubAppClientId').value = settings?.githubAppClientId ?? ''
   field('captureServiceOrigin').value = settings?.captureServiceOrigin ?? ''
-  field('machineName').value = settings?.machineName ?? (await defaultMachineName())
+  field('machineName').value =
+    settings?.machineName ?? (await defaultMachineName())
   field('captureToken').value = (await getCaptureToken()) ?? ''
-  textArea('denylistedHostnames').value = (settings?.denylistedHostnames ?? []).join('\n')
-  textArea('privateHostnames').value = (settings?.privateHostnames ?? []).join('\n')
+  textArea('denylistedHostnames').value = (
+    settings?.denylistedHostnames ?? []
+  ).join('\n')
+  textArea('privateHostnames').value = (settings?.privateHostnames ?? []).join(
+    '\n',
+  )
   field('downloadImages').checked = await imagesEnabled()
   ;(element('settings') as HTMLFieldSetElement).disabled = false
   await renderAuth()

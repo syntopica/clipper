@@ -9,7 +9,12 @@ describe('statusSentence', () => {
   })
 
   it('has a sentence for every state, including the one the panel rarely shows', () => {
-    for (const state of ['absent', 'captured', 'ingested', 'needs-claude'] as const) {
+    for (const state of [
+      'absent',
+      'captured',
+      'ingested',
+      'needs-claude',
+    ] as const) {
       expect(statusSentence(state)).not.toBe('')
     }
   })
@@ -25,6 +30,8 @@ describe('capturedSentence', () => {
   })
 
   it('renders a real timestamp', () => {
-    expect(capturedSentence('2026-07-28T10:12:04+02:00')).toMatch(/^Captured .+\.$/)
+    expect(capturedSentence('2026-07-28T10:12:04+02:00')).toMatch(
+      /^Captured .+\.$/,
+    )
   })
 })

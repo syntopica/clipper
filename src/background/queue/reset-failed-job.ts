@@ -14,7 +14,8 @@ export async function resetFailedJob(clipId: string): Promise<boolean> {
   try {
     const transaction = database.transaction(JOBS_STORE_NAME, 'readwrite')
     const store = transaction.objectStore(JOBS_STORE_NAME)
-    const job = (await requestResult(store.get(clipId))) as QueuedClipJob | undefined
+    const job = (await requestResult(store.get(clipId))) as
+      QueuedClipJob | undefined
     if (job === undefined || job.state !== 'permanent-failure') {
       await transactionDone(transaction)
       return false

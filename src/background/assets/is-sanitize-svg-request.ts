@@ -1,6 +1,8 @@
 import type { SanitizeSvgRequest } from './sanitize-svg-request'
 
-export function isSanitizeSvgRequest(value: unknown): value is SanitizeSvgRequest {
+export function isSanitizeSvgRequest(
+  value: unknown,
+): value is SanitizeSvgRequest {
   const message = value as Partial<SanitizeSvgRequest> | null
   return (
     typeof value === 'object' &&

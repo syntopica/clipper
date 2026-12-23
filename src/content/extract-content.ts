@@ -2,9 +2,10 @@ import Defuddle from 'defuddle/full'
 import { LIMITS } from '../shared/limits'
 import { sameOriginFetch } from './same-origin-fetch'
 
-export type Extractor = 'selection' | 'defuddle' | 'article' | 'main' | 'body' | 'innertext'
+export type Extractor =
+  'selection' | 'defuddle' | 'article' | 'main' | 'body' | 'innertext'
 
-export interface ExtractedContent {
+export type ExtractedContent = {
   html: string
   extractor: Extractor
   // Whether one of Defuddle's site-specific extractors - X, Reddit, YouTube,
@@ -31,7 +32,8 @@ export async function extractContent(
   doc: Document,
   selectionHtml: string | null,
 ): Promise<ExtractedContent> {
-  if (selectionHtml) return { html: selectionHtml, extractor: 'selection', siteExtractor: false }
+  if (selectionHtml)
+    return { html: selectionHtml, extractor: 'selection', siteExtractor: false }
 
   // parseAsync() is what reaches the network, and `sameOriginFetch` decides
   // who it may reach: YouTube's transcript, which lives on the page's own
@@ -39,12 +41,19 @@ export async function extractContent(
   // only path that can block - the YouTube extractor falls back to opening the
   // transcript panel and polling the DOM - so it races a timeout and the
   // synchronous parse takes over if it loses.
-  const options = { url: doc.baseURI, fetch: sameOriginFetch(new URL(doc.baseURI).hostname) }
+  const options = {
+    url: doc.baseURI,
+    fetch: sameOriginFetch(new URL(doc.baseURI).hostname),
+  }
   let parsed
   try {
     parsed = await Promise.race([
       new Defuddle(doc, options).parseAsync(),
-      new Promise<null>((resolve) => setTimeout(() => resolve(null), LIMITS.EXTRACTION_TIMEOUT_MS)),
+      new Promise<null>((resolve) =>
+        setTimeout(() => {
+          resolve(null)
+        }, LIMITS.EXTRACTION_TIMEOUT_MS),
+      ),
     ])
   } catch {
     parsed = null
@@ -63,7 +72,10 @@ export async function extractContent(
     // downstream before anything else touches it.
     const probe = doc.createElement('template')
     probe.innerHTML = parsed.content
-    if ((probe.content.textContent ?? '').trim().length >= MIN_EXTRACTED_TEXT_LENGTH) {
+    if (
+      (probe.content.textContent ?? '').trim().length >=
+      MIN_EXTRACTED_TEXT_LENGTH
+    ) {
       return {
         html: parsed.content,
         extractor: 'defuddle',
@@ -74,7 +86,11 @@ export async function extractContent(
 
   const articleEl = doc.querySelector('article')
   if (articleEl?.innerHTML.trim()) {
-    return { html: articleEl.innerHTML, extractor: 'article', siteExtractor: false }
+    return {
+      html: articleEl.innerHTML,
+      extractor: 'article',
+      siteExtractor: false,
+    }
   }
 
   const mainEl = doc.querySelector('main, [role="main"]')
@@ -96,5 +112,9 @@ export async function extractContent(
   // as markup.
   const paragraph = doc.createElement('p')
   paragraph.textContent = doc.body?.textContent?.trim() ?? ''
-  return { html: paragraph.outerHTML, extractor: 'innertext', siteExtractor: false }
+  return {
+    html: paragraph.outerHTML,
+    extractor: 'innertext',
+    siteExtractor: false,
+  }
 }

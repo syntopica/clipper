@@ -2,8 +2,8 @@ import { isXHost } from '../shared/is-x-host'
 import { injectMissingXThreadTweets } from './inject-missing-x-thread-tweets'
 import { patchTruncatedXTweets } from './patch-truncated-x-tweets'
 import { spellOutXTweetLinks } from './spell-out-x-tweet-links'
-import { xTweetStash } from './x-tweet-stash'
 import type { XTweet } from './x-tweet'
+import { xTweetStash } from './x-tweet-stash'
 
 /**
  * On an X page, repair the DOM before extraction runs: spell out every link in

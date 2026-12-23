@@ -1,8 +1,8 @@
-import { installChromeMock } from '../chrome-mock'
 import { clearCredential } from '../../src/shared/clear-credential'
 import { getCredential } from '../../src/shared/get-credential'
 import { hardenTokenStorage } from '../../src/shared/harden-token-storage'
 import { setCredential } from '../../src/shared/set-credential'
+import { installChromeMock } from '../chrome-mock'
 
 const credential = {
   accessToken: 'ghu_example',
@@ -29,7 +29,7 @@ test('clearing removes it', async () => {
 
 test('a malformed stored credential reads as no credential rather than throwing', async () => {
   const stores = installChromeMock()
-  stores.local.data.githubCredential = { accessToken: '' }
+  stores.local.data['githubCredential'] = { accessToken: '' }
   expect(await getCredential()).toBeNull()
 })
 

@@ -10,7 +10,11 @@ function docFrom(fixture: string, url: string): Document {
 
 test('captures a normal article through Defuddle', async () => {
   const doc = docFrom('blog.html', 'https://example.com/agents')
-  const payload = await buildCapturedPayload(doc, window, 'https://example.com/agents')
+  const payload = await buildCapturedPayload(
+    doc,
+    window,
+    'https://example.com/agents',
+  )
 
   expect(payload.type).toBe('clip-captured')
   expect(payload.extractor).toBe('defuddle')
@@ -23,9 +27,16 @@ test('absolutizes a relative link on a non-Defuddle branch', async () => {
     '<html lang="en"><body><article><p>short <a href="/x">link</a></p></article></body></html>',
     'text/html',
   )
-  Object.defineProperty(doc, 'baseURI', { value: 'https://example.com/blog/post', configurable: true })
+  Object.defineProperty(doc, 'baseURI', {
+    value: 'https://example.com/blog/post',
+    configurable: true,
+  })
 
-  const payload = await buildCapturedPayload(doc, window, 'https://example.com/blog/post')
+  const payload = await buildCapturedPayload(
+    doc,
+    window,
+    'https://example.com/blog/post',
+  )
 
   expect(payload.extractor).toBe('article')
   expect(payload.markdown).toContain('https://example.com/x')

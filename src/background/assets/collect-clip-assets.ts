@@ -3,8 +3,8 @@ import { LIMITS } from '../../shared/limits'
 import { mapWithConcurrency } from '../../shared/map-with-concurrency'
 import { sha256BytesHex } from '../../shared/sha256-bytes-hex'
 import type { StoredAsset } from '../../shared/stored-asset'
-import type { AssetResult } from './asset-result'
 import { assetFileName } from './asset-file-name'
+import type { AssetResult } from './asset-result'
 import { fetchClipAsset } from './fetch-clip-asset'
 import type { PreparedImage } from './prepared-image'
 
@@ -15,14 +15,23 @@ import type { PreparedImage } from './prepared-image'
 // spent. Each image that is not stored says why in `failures`.
 export async function collectClipAssets(
   urls: readonly string[],
-  fetchAsset: (url: string) => Promise<AssetResult<PreparedImage>> = fetchClipAsset,
+  fetchAsset: (
+    url: string,
+  ) => Promise<AssetResult<PreparedImage>> = fetchClipAsset,
 ): Promise<ClipAssets> {
   const unique = [...new Set(urls)]
   const taken = unique.slice(0, LIMITS.MAX_IMAGES_PER_CLIP)
   const failures = unique
     .slice(LIMITS.MAX_IMAGES_PER_CLIP)
-    .map((url) => `${url}: over the limit of ${LIMITS.MAX_IMAGES_PER_CLIP} images per clip`)
-  const results = await mapWithConcurrency(taken, LIMITS.IMAGE_FETCH_CONCURRENCY, fetchAsset)
+    .map(
+      (url) =>
+        `${url}: over the limit of ${LIMITS.MAX_IMAGES_PER_CLIP} images per clip`,
+    )
+  const results = await mapWithConcurrency(
+    taken,
+    LIMITS.IMAGE_FETCH_CONCURRENCY,
+    fetchAsset,
+  )
 
   const files: StoredAsset[] = []
   const byHash = new Map<string, StoredAsset>()
@@ -40,7 +49,9 @@ export async function collectClipAssets(
       continue
     }
     if (spent + result.value.bytes.byteLength > LIMITS.MAX_ASSET_BYTES) {
-      failures.push(`${url}: over the ${LIMITS.MAX_ASSET_BYTES}-byte image budget per clip`)
+      failures.push(
+        `${url}: over the ${LIMITS.MAX_ASSET_BYTES}-byte image budget per clip`,
+      )
       continue
     }
     spent += result.value.bytes.byteLength

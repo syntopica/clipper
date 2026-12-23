@@ -17,9 +17,13 @@ export function chooseImageSource(
   baseUri: string,
 ): string | null {
   const src = resolveUrlOrNull(image.getAttribute('src'), baseUri)
-  const known = [src, ...srcsetUrls(image.getAttribute('srcset') ?? '', baseUri)]
+  const known = [
+    src,
+    ...srcsetUrls(image.getAttribute('srcset') ?? '', baseUri),
+  ]
   for (const url of known) {
-    const displayed = url === null ? undefined : displayedByUrl.get(imageUrlKey(url))
+    const displayed =
+      url === null ? undefined : displayedByUrl.get(imageUrlKey(url))
     if (displayed !== undefined && isWebUrl(displayed)) return displayed
   }
   if (src !== null && isWebUrl(src)) return src
@@ -27,7 +31,12 @@ export function chooseImageSource(
     const lazy = resolveUrlOrNull(image.getAttribute(attribute), baseUri)
     if (lazy !== null && isWebUrl(lazy)) return lazy
   }
-  const sources = [image, ...(image.parentElement?.matches('picture') ? image.parentElement.querySelectorAll('source') : [])]
+  const sources = [
+    image,
+    ...(image.parentElement?.matches('picture')
+      ? image.parentElement.querySelectorAll('source')
+      : []),
+  ]
   for (const source of sources) {
     for (const attribute of SRCSET_ATTRIBUTES) {
       const value = source.getAttribute(attribute)

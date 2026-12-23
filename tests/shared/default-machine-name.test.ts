@@ -1,5 +1,5 @@
-import { installChromeMock } from '../chrome-mock'
 import { defaultMachineName } from '../../src/shared/default-machine-name'
+import { installChromeMock } from '../chrome-mock'
 
 test('describes the platform and stays unique per device', async () => {
   installChromeMock()

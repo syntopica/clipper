@@ -1,0 +1,23 @@
+pre-commit:
+  parallel: true
+  commands:
+    secrets:
+      run: gitleaks git --pre-commit --staged --no-banner --redact
+    lint:
+      glob: '*.{ts,mjs,cjs}'
+      run: pnpm exec eslint --max-warnings 0 --no-warn-ignored {staged_files}
+    format:
+      glob: '*.{ts,mjs,cjs,json,yml,yaml}'
+      run: pnpm exec prettier --check {staged_files}
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  commands:
+    secrets:
+      run: gitleaks git --no-banner --redact --log-opts="HEAD --branches --not --remotes=origin"
+    gate:
+      run: pnpm run check:ci

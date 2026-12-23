@@ -1,6 +1,6 @@
-import { installChromeMock } from '../chrome-mock'
-import { setBadge } from '../../src/background/set-badge'
 import { reportFailure } from '../../src/background/report-failure'
+import { setBadge } from '../../src/background/set-badge'
+import { installChromeMock } from '../chrome-mock'
 
 afterEach(() => vi.useRealTimers())
 
@@ -29,7 +29,10 @@ test('without a tab the badge stays global', async () => {
   const text = vi.spyOn(chrome.action, 'setBadgeText')
   await setBadge('error')
   await vi.advanceTimersByTimeAsync(5000)
-  expect(text.mock.calls.map(([details]) => details)).toEqual([{ text: '!' }, { text: '' }])
+  expect(text.mock.calls.map(([details]) => details)).toEqual([
+    { text: '!' },
+    { text: '' },
+  ])
 })
 
 test('a failure in a tab is reported on that tab', async () => {

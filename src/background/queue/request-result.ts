@@ -1,7 +1,11 @@
 // An IndexedDB request as a promise.
-export function requestResult<T>(request: IDBRequest<T>): Promise<T> {
+export async function requestResult<T>(request: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
-    request.onsuccess = () => resolve(request.result)
-    request.onerror = () => reject(request.error)
+    request.onsuccess = () => {
+      resolve(request.result)
+    }
+    request.onerror = () => {
+      reject(request.error)
+    }
   })
 }

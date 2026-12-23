@@ -6,7 +6,9 @@ import { imagesEnabled } from './images-enabled'
 
 // The asset step for one capture. A job queued by a build before images
 // existed carries no `imageUrls`, and is clipped without them.
-export async function prepareJobAssets(payload: CapturedPagePayload): Promise<ClipAssets> {
+export async function prepareJobAssets(
+  payload: CapturedPagePayload,
+): Promise<ClipAssets> {
   if (!(await imagesEnabled())) return NO_CLIP_ASSETS
   return collectClipAssets(payload.imageUrls ?? [])
 }

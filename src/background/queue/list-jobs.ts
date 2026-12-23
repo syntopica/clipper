@@ -6,7 +6,9 @@ import { requestResult } from './request-result'
 export async function listJobs(): Promise<QueuedClipJob[]> {
   const database = await openQueueDatabase()
   try {
-    const store = database.transaction(JOBS_STORE_NAME, 'readonly').objectStore(JOBS_STORE_NAME)
+    const store = database
+      .transaction(JOBS_STORE_NAME, 'readonly')
+      .objectStore(JOBS_STORE_NAME)
     return (await requestResult(store.getAll())) as QueuedClipJob[]
   } finally {
     database.close()

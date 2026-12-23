@@ -18,13 +18,8 @@
     "storage",
     "tabs"
   ],
-  "host_permissions": [
-    "https://api.github.com/*",
-    "https://github.com/*"
-  ],
-  "optional_host_permissions": [
-    "https://*/*"
-  ],
+  "host_permissions": ["https://api.github.com/*", "https://github.com/*"],
+  "optional_host_permissions": ["https://*/*"],
   "content_scripts": [
     {
       "matches": [
@@ -32,9 +27,7 @@
         "https://twitter.com/*",
         "https://mobile.twitter.com/*"
       ],
-      "js": [
-        "content/x-page-hook.js"
-      ],
+      "js": ["content/x-page-hook.js"],
       "run_at": "document_start",
       "world": "MAIN"
     },
@@ -44,9 +37,7 @@
         "https://twitter.com/*",
         "https://mobile.twitter.com/*"
       ],
-      "js": [
-        "content/x-collector.js"
-      ],
+      "js": ["content/x-collector.js"],
       "run_at": "document_start"
     }
   ],

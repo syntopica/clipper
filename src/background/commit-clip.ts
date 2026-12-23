@@ -8,7 +8,11 @@ import { createTree } from './create-tree'
 import { getHeadCommit } from './get-head-commit'
 import type { GithubContext } from './github-fetch'
 import { NotFastForwardError } from './not-fast-forward-error'
-import { DEFAULT_RETRY, retryTransientGithub, type RetryOptions } from './retry-transient-github'
+import {
+  DEFAULT_RETRY,
+  retryTransientGithub,
+  type RetryOptions,
+} from './retry-transient-github'
 import { updateRef } from './update-ref'
 
 const MAX_ATTEMPTS = 3
@@ -33,11 +37,23 @@ export async function commitClip(
   // takes a few seconds more, which is the price of not being throttled.
   const entries: Array<{ path: string; sha: string }> = []
   for (const [path, content] of Object.entries(input.clip.files)) {
-    entries.push({ path, sha: await retryTransientGithub(() => createBlob(context, content), retry) })
+    entries.push({
+      path,
+      sha: await retryTransientGithub(
+        async () => createBlob(context, content),
+        retry,
+      ),
+    })
   }
   for (const [path, bytes] of Object.entries(input.clip.assetFiles)) {
     const content = bytesToBase64(bytes)
-    entries.push({ path, sha: await retryTransientGithub(() => createBlob(context, content, 'base64'), retry) })
+    entries.push({
+      path,
+      sha: await retryTransientGithub(
+        async () => createBlob(context, content, 'base64'),
+        retry,
+      ),
+    })
   }
 
   const message = `Clip: ${input.clip.metadata.title}`
@@ -45,12 +61,17 @@ export async function commitClip(
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     const head = await getHeadCommit(context, input.branch)
     const treeSha = await createTree(context, head.treeSha, entries)
-    const commitSha = await createCommit(context, { message, treeSha, parentSha: head.commitSha })
+    const commitSha = await createCommit(context, {
+      message,
+      treeSha,
+      parentSha: head.commitSha,
+    })
     try {
       await updateRef(context, input.branch, commitSha)
       return { commitSha, alreadyPresent: false }
     } catch (error) {
-      if (!(error instanceof NotFastForwardError) || attempt === MAX_ATTEMPTS) throw error
+      if (!(error instanceof NotFastForwardError) || attempt === MAX_ATTEMPTS)
+        throw error
     }
   }
 

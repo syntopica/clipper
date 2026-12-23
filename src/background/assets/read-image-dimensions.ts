@@ -10,7 +10,10 @@ import { webpDimensions } from './webp-dimensions'
 // AVIF and every format this does not know, which therefore never reach a
 // decoder. AVIF is refused by design: its HEIF item graph (grids, overlays,
 // auxiliary images, transforms) is too rich to bound from a header read.
-export function readImageDimensions(bytes: Uint8Array, kind: ImageKind): ImageDimensions | null {
+export function readImageDimensions(
+  bytes: Uint8Array,
+  kind: ImageKind,
+): ImageDimensions | null {
   if (kind === 'png') return pngDimensions(bytes)
   if (kind === 'gif') return gifDimensions(bytes)
   if (kind === 'jpeg') return jpegDimensions(bytes)

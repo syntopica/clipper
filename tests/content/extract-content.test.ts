@@ -7,7 +7,10 @@ function docFrom(fixture: string): Document {
 }
 
 test('a selection wins over everything else', async () => {
-  const result = await extractContent(docFrom('blog.html'), '<p>picked text</p>')
+  const result = await extractContent(
+    docFrom('blog.html'),
+    '<p>picked text</p>',
+  )
   expect(result.extractor).toBe('selection')
   expect(result.html).toContain('picked text')
 })
@@ -57,7 +60,10 @@ test('falls back to main when there is no article', async () => {
 })
 
 test('falls back to innertext when the body has only text', async () => {
-  const doc = new DOMParser().parseFromString('<html lang="en"><body></body></html>', 'text/html')
+  const doc = new DOMParser().parseFromString(
+    '<html lang="en"><body></body></html>',
+    'text/html',
+  )
   doc.body.textContent = 'bare text'
   const result = await extractContent(doc, null)
   expect(result.extractor).toBe('innertext')
@@ -65,7 +71,10 @@ test('falls back to innertext when the body has only text', async () => {
 })
 
 test('innertext does not reinterpret plain text as markup', async () => {
-  const doc = new DOMParser().parseFromString('<html lang="en"><body></body></html>', 'text/html')
+  const doc = new DOMParser().parseFromString(
+    '<html lang="en"><body></body></html>',
+    'text/html',
+  )
   doc.body.textContent = 'a <script>alert(1)</script> b'
   const result = await extractContent(doc, null)
   expect(result.extractor).toBe('innertext')

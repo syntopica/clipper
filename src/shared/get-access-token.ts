@@ -9,7 +9,10 @@ const RENEW_BEFORE_MS = 120_000
 export async function getAccessToken(): Promise<string | null> {
   const credential = await getCredential()
   if (!credential) return null
-  if (credential.expiresAt === null || Date.now() < credential.expiresAt - RENEW_BEFORE_MS) {
+  if (
+    credential.expiresAt === null ||
+    Date.now() < credential.expiresAt - RENEW_BEFORE_MS
+  ) {
     return credential.accessToken
   }
 

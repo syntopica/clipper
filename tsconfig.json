@@ -1,15 +1,9 @@
 {
+  "extends": "@syntopica/tsconfig/node.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "lib": ["ES2022", "DOM"],
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "resolveJsonModule": true,
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "types": ["chrome", "vitest/globals", "node"],
-    "skipLibCheck": true,
-    "noEmit": true
+    "resolveJsonModule": true
   },
   "include": ["src", "tests", "e2e", "build.mjs"]
 }

@@ -7,7 +7,10 @@ import type { XTweet } from './x-tweet'
  * UI language rather than the tweet's, and the tab title drags along the
  * notification counter ("(16) ...").
  */
-export function applyXPageMetadata(page: PageMetadata, focal: XTweet | null): PageMetadata {
+export function applyXPageMetadata(
+  page: PageMetadata,
+  focal: XTweet | null,
+): PageMetadata {
   if (!focal) return page
   return {
     ...page,

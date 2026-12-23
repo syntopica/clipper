@@ -9,14 +9,15 @@ let creating: Promise<void> | null = null
 // and closing it under a clip still sanitising would fail that clip's SVGs.
 export async function ensureOffscreenDocument(): Promise<void> {
   const existing = await chrome.runtime.getContexts({
-    contextTypes: ['OFFSCREEN_DOCUMENT' as chrome.runtime.ContextType],
+    contextTypes: ['OFFSCREEN_DOCUMENT'],
   })
   if (existing.length > 0) return
   creating ??= chrome.offscreen
     .createDocument({
       url: OFFSCREEN_DOCUMENT_PATH,
-      reasons: ['DOM_PARSER' as chrome.offscreen.Reason],
-      justification: 'Sanitise SVG images before they are committed to the clip repository.',
+      reasons: ['DOM_PARSER'],
+      justification:
+        'Sanitise SVG images before they are committed to the clip repository.',
     })
     .finally(() => {
       creating = null

@@ -14,5 +14,7 @@ export async function manifestPublicKey(pemPath) {
     if (error.code === 'ENOENT') return null
     throw error
   }
-  return createPublicKey(pem).export({ type: 'spki', format: 'der' }).toString('base64')
+  return createPublicKey(pem)
+    .export({ type: 'spki', format: 'der' })
+    .toString('base64')
 }

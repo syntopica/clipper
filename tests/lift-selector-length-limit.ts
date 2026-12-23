@@ -9,7 +9,11 @@ import { splitSelectorList } from './split-selector-list'
 const LIMIT = 2048
 
 export function liftSelectorLengthLimit(): void {
-  for (const prototype of [Document.prototype, Element.prototype, DocumentFragment.prototype]) {
+  for (const prototype of [
+    Document.prototype,
+    Element.prototype,
+    DocumentFragment.prototype,
+  ]) {
     const original = prototype.querySelectorAll
     Object.defineProperty(prototype, 'querySelectorAll', {
       configurable: true,
@@ -21,7 +25,9 @@ export function liftSelectorLengthLimit(): void {
           for (const element of original.call(this, part)) matches.add(element)
         }
         const ordered = [...matches].sort((a, b) =>
-          a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+          a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+            ? -1
+            : 1,
         )
         // Callers only iterate, index or read `length`; an array serves all three.
         return ordered as unknown as NodeListOf<Element>

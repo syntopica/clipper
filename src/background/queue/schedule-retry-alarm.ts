@@ -6,7 +6,9 @@ import { RETRY_ALARM_NAME } from './retry-alarm-name'
 // be one for days.
 export async function scheduleRetryAlarm(): Promise<void> {
   const waiting = (await listJobs())
-    .filter((job) => job.state === 'transient-failure' && job.nextAttemptAt !== null)
+    .filter(
+      (job) => job.state === 'transient-failure' && job.nextAttemptAt !== null,
+    )
     .map((job) => job.nextAttemptAt as number)
   if (waiting.length === 0) {
     await chrome.alarms.clear(RETRY_ALARM_NAME)

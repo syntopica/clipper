@@ -1,6 +1,6 @@
-import { installChromeMock } from '../chrome-mock'
 import { getSettings } from '../../src/shared/get-settings'
 import { setSettings } from '../../src/shared/set-settings'
+import { installChromeMock } from '../chrome-mock'
 
 const settings = {
   owner: 'an-owner',
@@ -32,10 +32,10 @@ test('round-trips settings, keeping the machine name out of sync storage', async
 
 test('drops a machine name left in sync storage by an earlier build', async () => {
   const stores = installChromeMock()
-  stores.sync.data.machineName = 'stale'
+  stores.sync.data['machineName'] = 'stale'
   await setSettings(settings)
 
-  expect(stores.sync.data.machineName).toBeUndefined()
+  expect(stores.sync.data['machineName']).toBeUndefined()
 })
 
 test('returns null when settings are incomplete', async () => {
@@ -52,7 +52,7 @@ test('returns null when only the machine name is missing', async () => {
 test('an install that configured neither the app nor the capture service is still valid', async () => {
   const stores = installChromeMock()
   Object.assign(stores.sync.data, { owner: 'o', repo: 'r', branch: 'main' })
-  stores.local.data.machineName = 'm'
+  stores.local.data['machineName'] = 'm'
 
   expect(await getSettings()).toMatchObject({
     githubAppClientId: null,
@@ -62,14 +62,29 @@ test('an install that configured neither the app nor the capture service is stil
 
 test('a configuration saved before the hostname lists existed still loads, with both lists empty', async () => {
   const stores = installChromeMock()
-  Object.assign(stores.sync.data, { owner: 'o', repo: 'r', branch: 'main', githubAppClientId: 'Iv1', captureServiceOrigin: null })
-  stores.local.data.machineName = 'm'
-  expect(await getSettings()).toMatchObject({ owner: 'o', denylistedHostnames: [], privateHostnames: [] })
+  Object.assign(stores.sync.data, {
+    owner: 'o',
+    repo: 'r',
+    branch: 'main',
+    githubAppClientId: 'Iv1',
+    captureServiceOrigin: null,
+  })
+  stores.local.data['machineName'] = 'm'
+  expect(await getSettings()).toMatchObject({
+    owner: 'o',
+    denylistedHostnames: [],
+    privateHostnames: [],
+  })
 })
 
 test('a malformed stored hostname list makes the settings unreadable rather than silently empty', async () => {
   const stores = installChromeMock()
-  Object.assign(stores.sync.data, { owner: 'o', repo: 'r', branch: 'main', denylistedHostnames: ['https://x.example/'] })
-  stores.local.data.machineName = 'm'
+  Object.assign(stores.sync.data, {
+    owner: 'o',
+    repo: 'r',
+    branch: 'main',
+    denylistedHostnames: ['https://x.example/'],
+  })
+  stores.local.data['machineName'] = 'm'
   expect(await getSettings()).toBeNull()
 })

@@ -9,7 +9,9 @@
 // Mentions, hashtags and cashtags read right already and are left alone.
 export function spellOutXTweetLinks(doc: Document): number {
   let spelled = 0
-  for (const link of doc.querySelectorAll<HTMLAnchorElement>('[data-testid="tweetText"] a[href]')) {
+  for (const link of doc.querySelectorAll<HTMLAnchorElement>(
+    '[data-testid="tweetText"] a[href]',
+  )) {
     const text = (link.textContent ?? '').trim()
     if (/^[@#$]/.test(text)) continue
     let target: URL

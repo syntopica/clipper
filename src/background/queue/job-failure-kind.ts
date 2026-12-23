@@ -1,4 +1,7 @@
-import { githubFailureKind, type GithubFailureKind } from '../github-failure-kind'
+import {
+  githubFailureKind,
+  type GithubFailureKind,
+} from '../github-failure-kind'
 import { NotFastForwardError } from '../not-fast-forward-error'
 
 // Whether a failed attempt is worth repeating later. GitHub's own answer

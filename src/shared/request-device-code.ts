@@ -11,7 +11,9 @@ export async function requestDeviceCode(): Promise<DeviceCode> {
   })
   const parsed = DeviceCodeSchema.safeParse(body)
   if (!parsed.success) {
-    throw new Error('GitHub did not return a device code - is the device flow enabled on the app?')
+    throw new Error(
+      'GitHub did not return a device code - is the device flow enabled on the app?',
+    )
   }
   return parsed.data
 }

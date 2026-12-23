@@ -20,7 +20,10 @@ function docFrom(fixture: string, url: string): Document {
 }
 
 test('the extractor keeps url-labelled anchors instead of deleting them', async () => {
-  const extracted = await extractContent(docFrom('url-labelled-links.html', PAGE_URL), null)
+  const extracted = await extractContent(
+    docFrom('url-labelled-links.html', PAGE_URL),
+    null,
+  )
 
   expect(extracted.extractor).toBe('defuddle')
   expect(extracted.html).toContain('Anthropic official skills repo')
@@ -33,16 +36,26 @@ test('a clip of that page carries every link inline, absolutized', async () => {
 
   expect(payload.extractor).toBe('defuddle')
   expect(payload.markdown).toContain('https://github.com/anthropics/skills')
-  expect(payload.markdown).toContain('https://github.com/travisvn/awesome-claude-skills')
-  expect(payload.markdown).toContain('https://github.com/BehiSecc/awesome-claude-skills')
-  expect(payload.markdown).toContain('https://github.com/VoltAgent/awesome-agent-skills')
+  expect(payload.markdown).toContain(
+    'https://github.com/travisvn/awesome-claude-skills',
+  )
+  expect(payload.markdown).toContain(
+    'https://github.com/BehiSecc/awesome-claude-skills',
+  )
+  expect(payload.markdown).toContain(
+    'https://github.com/VoltAgent/awesome-agent-skills',
+  )
   expect(payload.markdown).toContain('Anthropic official skills repo')
   expect(payload.markdown).not.toContain('Links removed by the extractor')
 })
 
 test('an ordinary article gains no section', async () => {
   const doc = docFrom('blog.html', 'https://example.com/agents')
-  const payload = await buildCapturedPayload(doc, window, 'https://example.com/agents')
+  const payload = await buildCapturedPayload(
+    doc,
+    window,
+    'https://example.com/agents',
+  )
 
   expect(payload.markdown).not.toContain('Links removed by the extractor')
 })

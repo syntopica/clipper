@@ -4,9 +4,9 @@ import { withKeepalive } from '../with-keepalive'
 import { acquireLease } from './acquire-lease'
 import { deleteJob } from './delete-job'
 import { ensureJobAssets } from './ensure-job-assets'
+import { jobFailureKind } from './job-failure-kind'
 import type { JobOutcome } from './job-outcome'
 import type { LoadAssets } from './load-assets'
-import { jobFailureKind } from './job-failure-kind'
 import { MAX_JOB_ATTEMPTS } from './max-job-attempts'
 import { putJob } from './put-job'
 import type { QueuedClipJob } from './queued-clip-job'
@@ -22,7 +22,10 @@ import { WORKER_ID } from './worker-id'
 // lapses, and the next resume takes it again; the clip id makes that safe.
 export async function runQueuedJob(
   clipId: string,
-  commit: (job: ClipJob, loadAssets: LoadAssets) => Promise<{ dirPath: string }> = handleCapturedPage,
+  commit: (
+    job: ClipJob,
+    loadAssets: LoadAssets,
+  ) => Promise<{ dirPath: string }> = handleCapturedPage,
 ): Promise<JobOutcome> {
   const leased = await acquireLease(clipId, WORKER_ID)
   if (leased === null) return { kind: 'skipped' }
@@ -37,13 +40,21 @@ export async function runQueuedJob(
   }
 
   try {
-    const { dirPath } = await withKeepalive(() => commit(job, loadAssets))
+    const { dirPath } = await withKeepalive(async () => commit(job, loadAssets))
     await deleteJob(clipId)
     return { kind: 'committed', job, dirPath }
   } catch (error) {
     const lastError = error instanceof Error ? error.message : String(error)
-    const released = { ...job, leaseOwner: null, leaseExpiresAt: null, lastError }
-    if (jobFailureKind(error) === 'transient' && job.attemptCount < MAX_JOB_ATTEMPTS) {
+    const released = {
+      ...job,
+      leaseOwner: null,
+      leaseExpiresAt: null,
+      lastError,
+    }
+    if (
+      jobFailureKind(error) === 'transient' &&
+      job.attemptCount < MAX_JOB_ATTEMPTS
+    ) {
       const retrying = {
         ...released,
         state: 'transient-failure' as const,
@@ -53,7 +64,11 @@ export async function runQueuedJob(
       await scheduleRetryAlarm()
       return { kind: 'retrying', job: retrying, error }
     }
-    const failed = { ...released, state: 'permanent-failure' as const, nextAttemptAt: null }
+    const failed = {
+      ...released,
+      state: 'permanent-failure' as const,
+      nextAttemptAt: null,
+    }
     await putJob(failed)
     return { kind: 'failed', job: failed, error }
   }

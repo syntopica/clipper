@@ -4,7 +4,10 @@ import type { AssetResult } from './asset-result'
 // by `Content-Length` before reading, and by counting while it streams, since
 // the header may be missing or lie. `response.blob()` would buffer whatever the
 // host chose to send.
-export async function readCappedBody(response: Response, maxBytes: number): Promise<AssetResult<Blob>> {
+export async function readCappedBody(
+  response: Response,
+  maxBytes: number,
+): Promise<AssetResult<Blob>> {
   const type = response.headers.get('content-type') ?? ''
   const declared = Number(response.headers.get('content-length'))
   if (Number.isFinite(declared) && declared > maxBytes) {

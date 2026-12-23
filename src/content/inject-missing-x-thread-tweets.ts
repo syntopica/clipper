@@ -28,14 +28,17 @@ export function injectMissingXThreadTweets(
     a.length === b.length ? a < b : a.length < b.length
   const childByParent = new Map<string, XTweet>()
   for (const tweet of stash.values()) {
-    if (tweet.authorHandle !== focal.authorHandle || !tweet.inReplyToId) continue
+    if (tweet.authorHandle !== focal.authorHandle || !tweet.inReplyToId)
+      continue
     const current = childByParent.get(tweet.inReplyToId)
     if (!current || earlier(tweet.id, current.id)) {
       childByParent.set(tweet.inReplyToId, tweet)
     }
   }
 
-  const articles = Array.from(doc.querySelectorAll('article[data-testid="tweet"]'))
+  const articles = Array.from(
+    doc.querySelectorAll('article[data-testid="tweet"]'),
+  )
   const articleById = new Map<string, Element>()
   for (const article of articles) {
     const id = xArticleTweetId(article)
@@ -43,12 +46,13 @@ export function injectMissingXThreadTweets(
   }
   // The focal article renders its timestamp without a permalink - it is the
   // first article precisely when the page is that tweet's own status page.
-  const focalArticle = articles[0] && !xArticleTweetId(articles[0]) ? articles[0] : null
+  const focalArticle =
+    articles[0] && !xArticleTweetId(articles[0]) ? articles[0] : null
 
   const cellOf = (element: Element): Element =>
     element.closest('[data-testid="cellInnerDiv"]') ?? element
 
-  let anchor = articleById.get(focalId) ?? focalArticle
+  const anchor = articleById.get(focalId) ?? focalArticle
   if (!anchor) return 0
   let anchorCell = cellOf(anchor)
 

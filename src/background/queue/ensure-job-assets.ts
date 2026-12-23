@@ -9,7 +9,9 @@ import type { QueuedClipJob } from './queued-clip-job'
 // already carries assets skips the step. Returns the job as now stored.
 export async function ensureJobAssets(
   job: QueuedClipJob,
-  prepare: (payload: CapturedPagePayload) => Promise<ClipAssets> = prepareJobAssets,
+  prepare: (
+    payload: CapturedPagePayload,
+  ) => Promise<ClipAssets> = prepareJobAssets,
 ): Promise<QueuedClipJob & { assets: ClipAssets }> {
   if (job.assets != null) return { ...job, assets: job.assets }
   const assets = await prepare(job.payload)

@@ -9,7 +9,9 @@ test('absolutizes a relative href', () => {
 
 test('absolutizes a relative src', () => {
   const html = '<img src="../images/cat.png">'
-  expect(resolveUrls(html, BASE)).toContain('src="https://example.com/images/cat.png"')
+  expect(resolveUrls(html, BASE)).toContain(
+    'src="https://example.com/images/cat.png"',
+  )
 })
 
 test('absolutizes every candidate in a srcset, keeping the width/density descriptors', () => {

@@ -13,13 +13,19 @@ export async function toggleDownloadImages(): Promise<void> {
   const checkbox = field('downloadImages')
   if (!checkbox.checked) {
     await setDownloadImages(false)
-    return say('Images stay on their sites; clips link to them.')
+    say('Images stay on their sites; clips link to them.')
+    return
   }
-  const granted = await chrome.permissions.request({ origins: [ALL_HTTPS_ORIGINS] })
+  const granted = await chrome.permissions.request({
+    origins: [ALL_HTTPS_ORIGINS],
+  })
   if (!granted) {
     checkbox.checked = false
     await setDownloadImages(false)
-    return say('Images stay on their sites: Chrome did not grant access to fetch them.')
+    say(
+      'Images stay on their sites: Chrome did not grant access to fetch them.',
+    )
+    return
   }
   await setDownloadImages(true)
   say('Images in new clips will be downloaded into the clip.')

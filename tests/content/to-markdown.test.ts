@@ -1,7 +1,9 @@
 import { toMarkdown } from '../../src/content/to-markdown'
 
 test('converts headings, links and lists', () => {
-  const md = toMarkdown('<h1>Title</h1><p>See <a href="https://x.test">x</a>.</p><ul><li>one</li></ul>')
+  const md = toMarkdown(
+    '<h1>Title</h1><p>See <a href="https://x.test">x</a>.</p><ul><li>one</li></ul>',
+  )
   expect(md).toContain('# Title')
   expect(md).toContain('[x](https://x.test)')
   expect(md).toContain('-   one')
