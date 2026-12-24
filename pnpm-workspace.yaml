@@ -11,6 +11,8 @@ minimumReleaseAgeExclude:
   - 'lru-cache@11.6.0'
   - 'playwright-core@1.66.0'
   - 'playwright@1.66.0'
+  - '@syntopica/*'
+  - eslint-plugin-code-policy
 overrides:
   # Only defuddle/node uses linkedom, the extension bundles defuddle/full.
   # Dropping it removes the domutils advisories (GHSA-42h4-gpjh-8xhf and five more).
