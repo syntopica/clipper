@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 export default defineConfig({
   define: {
@@ -9,6 +9,10 @@ export default defineConfig({
     ),
   },
   test: {
+    reporters: [
+      ...configDefaults.reporters,
+      '@syntopica/test-quality/slow-tests',
+    ],
     environment: 'jsdom',
     globals: true,
     include: ['tests/**/*.test.ts'],
