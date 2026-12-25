@@ -5,5 +5,4 @@ dist/
 eslint-suppressions.json
 pnpm-lock.yaml
 store/
-TODO_HISTORY_INDEX.jsonl
-todo/
+.tadu/

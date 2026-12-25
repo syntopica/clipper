@@ -5,7 +5,6 @@ dist/
 key.pem
 
 # Local agent-history bookkeeping: conversation ids and workspace paths
-TODO_HISTORY_INDEX.jsonl
 
 # Playwright run output
 test-results/
