@@ -7,8 +7,16 @@
   "type": "chore",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "deferred-review"
+  ],
   "blocker": "half is done (v0.2.0, logged). Deferred by the owner on 2026-10-11: no store publication for now. When resumed: pay the one-time developer registration fee in the dashboard (Chrome profile of me@cristiandeluxe.dev), upload `clipper-store.zip` from the latest release and fill the listing from `docs/chrome-web-store.md`.",
+  "unblock": "owner decides when to resume.",
   "notes": [
-    "2026-11-24 audit: verified v0.2.0 is latest release and tag, docs/chrome-web-store.md exists, owner deferral of 2026-10-11 stands; store listing not published and cannot be verified from here. Left: pay fee, upload clipper-store.zip, fill listing. Next: owner decides when to resume."
+    "2026-11-24 audit: verified v0.2.0 is latest release and tag, docs/chrome-web-store.md exists, owner deferral of 2026-10-11 stands; store listing not published and cannot be verified from here. Left: pay fee, upload clipper-store.zip, fill listing. Next: owner decides when to resume.",
+    "2026-12-26: Referenced in this checkout: `docs/chrome-web-store.md`."
+  ],
+  "done_when": [
+    "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
   ]
 }

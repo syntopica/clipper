@@ -7,6 +7,9 @@
   "type": "chore",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "deferred-review"
+  ],
   "check_on": "2027-02-24",
   "notes": [
     "the real cost: rewriting asset paths does not shrink history, so reclaiming",
@@ -17,6 +20,10 @@
     "clipped yet (phase 3), so the trigger is still far off.",
     "Re-measured 2026-10-11 later: 423301 KB (~413 MiB) by the same `gh api`",
     "call; unchanged, well under the ~1 GB trigger.",
-    "2026-11-24 audit: not done, trigger not reached. Re-measured today: gh api user/repos shows CristianDeluxe/brain-clips size 423301 KB (~413 MiB), identical to 2026-10-11, so ~41% of the 1 GB trigger. Note: the extension now has an optional \"Download images\" setting (docs/chrome-web-store.md), off by default, so growth could start; no R2 code exists. Next step: re-run the size check at check_on and only plan the R2 move (plus git filter-repo/force-push/re-clone) if above ~800 MB."
+    "2026-11-24 audit: not done, trigger not reached. Re-measured today: gh api user/repos shows CristianDeluxe/brain-clips size 423301 KB (~413 MiB), identical to 2026-10-11, so ~41% of the 1 GB trigger. Note: the extension now has an optional \"Download images\" setting (docs/chrome-web-store.md), off by default, so growth could start; no R2 code exists. Next step: re-run the size check at check_on and only plan the R2 move (plus git filter-repo/force-push/re-clone) if above ~800 MB.",
+    "2026-12-26: Referenced in this checkout: `docs/chrome-web-store.md`."
+  ],
+  "done_when": [
+    "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
   ]
 }

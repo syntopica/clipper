@@ -7,8 +7,15 @@
   "type": "security",
   "priority": "low",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "blocker": "native messaging. Deferred by design; the token is currently a persisted secret with no keychain protection. Decided 2026-10-11 (Codex, high): stay deferred. Unblocks when a maintained per-machine native-host installer and update path exists, or evidence shows `TRUSTED_CONTEXTS` local storage is insufficient for this owner's threat model.",
   "notes": [
-    "2026-11-24 audit: not done, still correctly blocked. Token still in chrome.storage.local (src/shared/set-credential.ts, get-credential.ts) hardened by setAccessLevel TRUSTED_CONTEXTS (src/shared/harden-token-storage.ts); no nativeMessaging or keychain code in repo (git grep). Decision 2026-10-11 stays. Smallest next step: none until a maintained native-host installer exists or the owner finds local storage insufficient."
+    "2026-11-24 audit: not done, still correctly blocked. Token still in chrome.storage.local (src/shared/set-credential.ts, get-credential.ts) hardened by setAccessLevel TRUSTED_CONTEXTS (src/shared/harden-token-storage.ts); no nativeMessaging or keychain code in repo (git grep). Decision 2026-10-11 stays. Smallest next step: none until a maintained native-host installer exists or the owner finds local storage insufficient.",
+    "2026-12-26: Referenced in this checkout: `src/shared/set-credential.ts`, `src/shared/get-credential.ts`, `src/shared/harden-token-storage.ts`."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }
