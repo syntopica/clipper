@@ -1,77 +1,58 @@
 # Chrome Web Store listing
 
-The text entered in the developer dashboard, kept here so a resubmission does
-not have to reconstruct it. Package with `pnpm store:zip`, which writes
-`clipper-store.zip` from a fresh build without the manifest `key` (the store
-signs with its own key, so the store install has a different id from an
-unpacked one and is configured again).
+This draft is for the next submission. The listing settings are unlisted visibility, the Tools category and English. The [package script](../scripts/package-store.mjs) builds a fresh copy without the manifest key. The store signs its own package. Expect a different extension ID and set up the store installation separately.
 
-Visibility: unlisted. Category: Tools. Language: English.
+From the project directory, with the dependencies and `zip` installed, run the following command. It replaces `dist/`, `store/` and `clipper-store.zip`. Only the archive and `dist/` remain after success.
 
-Privacy policy URL: https://github.com/syntopica/clipper/blob/main/PRIVACY.md
+```bash
+pnpm store:zip
+```
+
+The build prints the two scripts it runs.
+
+```text
+$ pnpm build && node scripts/package-store.mjs
+$ node build.mjs
+```
+
+[Privacy policy](https://github.com/syntopica/clipper/blob/main/PRIVACY.md)
 
 ## Summary (132 characters max)
 
-Clip the current page to clean markdown and commit it to a private GitHub
-repository you own.
+Save web pages as clean Markdown in a private GitHub repository you own.
 
 ## Description
 
-brain clipper turns the page you are reading into clean markdown and commits it
-to a GitHub repository you own, in one click or with Cmd+Shift+S (Ctrl+Shift+S
-elsewhere).
+Use brain clipper to save an article from Chrome. Click the toolbar icon or press Cmd+Shift+S on macOS or Ctrl+Shift+S elsewhere.
 
-- Extraction through Defuddle, with site-specific handling for X, Reddit,
-  YouTube, GitHub, Hacker News, Substack, Wikipedia and more; a text selection
-  clips only the selection.
-- Each clip is one atomic commit: the markdown, the sanitized HTML, and a
-  metadata file with the URL, title, author, dates and the extractor used.
-- Optional: download the page's images into the clip (off by default), so the
-  markdown keeps working when the original host does not.
-- Clips queue locally and retry, so a flaky connection does not lose one.
-- No server of its own: it talks to GitHub through a GitHub App you register
-  and install on that one repository.
-- Optional: point it at a capture service you deploy to see, from the toolbar
-  icon, whether a page is already clipped.
+- Defuddle extracts article text and handles sites such as X, Reddit, YouTube, GitHub, Hacker News, Substack and Wikipedia.
+- Select text to choose the main part of the Markdown. The clip can still include the full page body as sanitized HTML and links outside your selection.
+- Each new clip saves the Markdown, metadata, state and any snapshot or images together in one commit. The metadata includes the URL, title, capture time, extractor and any available author and publication date.
+- Images link to their original hosts by default. You can turn on downloads to keep local copies of supported images in the repository.
+- Clipper queues clips locally and retries temporary upload failures. Open Options to retry or discard failed clips.
+- Clipper writes directly to GitHub. You can also run your own capture service to see which pages you have saved. This sends eligible tab URLs to that service even when you do not clip them.
 
-Setup: create a private repository, register a GitHub App with the device flow
-enabled and Contents read and write permission, install it on that repository,
-then enter the repository and the app's client id on the options page and sign
-in. Instructions: https://github.com/syntopica/clipper#readme
+Create a private repository with an initial commit. Register a GitHub App with device flow enabled and Contents read and write access. Install it only on that repository. Save the repository details and the app's client ID in Options, then sign in.
+
+[Install Clipper](https://github.com/syntopica/clipper#install) and [configure GitHub](https://github.com/syntopica/clipper/blob/main/docs/setup.md).
 
 ## Single purpose
 
-Save the web page the user chooses, as markdown, into a GitHub repository the
-user owns.
+Save a web page you choose as Markdown in a GitHub repository you own.
 
 ## Permission justifications
 
-- activeTab: read the page the user clipped, only when they invoke the
-  extension on it.
-- scripting: inject the extraction script into that tab to read its content.
-- tabs: read tab URLs to show on the icon whether a page is already clipped
-  (only when a capture service is configured), and open the GitHub sign-in
-  page.
-- storage: keep the settings, the GitHub authorization and the capture token.
-- alarms: retry clips that could not be committed yet.
-- offscreen: sanitise SVG images before they are committed; the service worker
-  has no DOM to parse them in. Used only when image downloads are on.
-- Host permission api.github.com: commit clips through the GitHub API.
-- Host permission github.com: the GitHub device-flow sign-in endpoints.
-- Optional host permission https://*/*: requested in two cases, each from a
-  click on the options page. For one origin, the capture service the user
-  configures; and in full, only when the user switches on "Download images",
-  because the hosts a clipped page loads its images from are only known after
-  the page is clipped. Image fetches carry no cookies and go only to https
-  hosts on the standard port, never to local or private addresses.
-- Content scripts on x.com / twitter.com: keep the post data the page loads so a
-  clipped thread is complete; nothing is sent until the user clips.
-- Remote code: none. All code ships in the package.
+- `activeTab` gives temporary access to the page you choose. Clipper uses `scripting` to run the extractor in that tab.
+- `tabs` lets Clipper read tab URLs to show saved status when a capture service is configured. Clipper opens the GitHub sign-in page in a new tab.
+- `storage` holds settings, authorization data and a status cache. `alarms` schedules retries.
+- `offscreen` provides a document to clean SVG images when downloads are on. The worker has no document of its own.
+- Access to `api.github.com` lets Clipper display your login and commit clips. Access to `github.com` supports device sign-in and token renewal.
+- Optional `https://*/*` access lets Clipper request one origin when you save a capture service, or all HTTPS sites when you enable image downloads. The page determines which image hosts are needed. Image requests omit cookies and require standard HTTPS. Clipper blocks local hostnames and private address literals. It cannot check DNS resolution.
+- Content scripts on x.com, twitter.com and mobile.twitter.com keep post data in the tab as the page loads. Clipper uses it to restore missing thread text when you clip.
+- The package includes all extension code. Clipper loads no remote code.
 
 ## Data usage disclosures
 
-Collected: website content (the clipped page, and its images when the user
-switches image downloads on), web history (tab URLs, only to a
-capture service the user configures), authentication information (the GitHub
-authorization, stored locally). Not sold, not used or transferred for purposes
-unrelated to the single purpose, not used for creditworthiness or lending.
+GitHub receives the page content you clip, including any saved HTML and downloaded images. Clipper can request data such as captions during extraction. Image hosts receive requests when you download images. The optional capture service receives tab URLs and capture details. Clipper stores credentials locally and uses them to authenticate to the corresponding service. Chrome can sync settings and host lists.
+
+The developer does not sell this data, use or transfer it for unrelated purposes, or use it for credit decisions or lending.

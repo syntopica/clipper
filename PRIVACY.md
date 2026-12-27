@@ -5,28 +5,40 @@ It has no server of its own, no analytics and no advertising.
 
 ## What it reads
 
-Only the tab you clip, and only when you click the toolbar icon or press the
-keyboard shortcut: the page's URL, title, metadata and content (or your text
-selection, if you made one). On x.com it also keeps the post data the page itself
-loads, so that a clipped thread is complete; that data stays in the tab until
-you clip it.
+When you click the toolbar icon or press the keyboard shortcut, it reads the
+page's URL, title, metadata and content. If you selected text, the Markdown holds
+your selection, but the clip can still include a cleaned copy of the whole page
+in `source.html` and links from outside the selection.
+
+Before you clip, it reads two other things. On x.com and twitter.com it keeps the
+post data the page itself loads, so that a clipped thread is complete; that data
+stays in the tab until you clip it. It also reads the URLs of the tabs you open,
+which it uses only for the optional capture service described below.
 
 ## Where it goes
 
 The clip is committed to the GitHub repository you name on the options page,
 through GitHub's API, using a GitHub App authorization you grant from the same
-page. If you also configure a capture service (an origin you deploy yourself)
+page. It includes the page's full original URL and the machine name you set.
+Anyone who can read that repository can read the clip. The extension does not
+check that the repository is private.
+
+If you also configure a capture service (an origin you deploy yourself)
 and its token, the extension sends that service the URL of each tab you open,
 so the toolbar icon can show whether the page is already clipped; hosts on the
 built-in or your own denylist, and local or private addresses, are never sent.
-Without a capture service no browsing data leaves the browser.
+After you save a clip it also sends the clip's URL, time, state and folder.
+Without a capture service, the extension sends no record of the tabs you open.
+
+Reading some pages needs a request to the page's own host, for example to fetch
+the transcript of a YouTube video.
 
 Images are off by default. If you switch on "Download images" on the options
 page, Chrome asks you once for access to all https sites, and from then on the
 images a clip references (up to 30 per clip) are fetched from the hosts the
 clipped page loads them from - without your cookies - and committed to the same
 repository beside the markdown. Those hosts see a request for each image, as
-they did when the page displayed it. Nothing is sent anywhere else.
+they did when the page displayed it.
 
 ## What it stores on your device
 
@@ -37,7 +49,9 @@ they did when the page displayed it. Nothing is sent anywhere else.
   storage on this device only.
 - Clips waiting to be committed, with their downloaded images, in the
   extension's local database, until they are committed or you discard them
-  under "Failed clips" on the options page.
+  under "Failed clips" on the options page. This includes a page on a denied host
+  if you try to clip it: the clip is never uploaded, but it stays on this device
+  until you discard it.
 - Whether images are downloaded, on this device only.
 
 ## Sharing
