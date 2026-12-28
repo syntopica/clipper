@@ -1,3 +1,4 @@
+import { deviceFlowErrorMessage } from '../../src/shared/device-flow-error-message'
 import { pollForCredential } from '../../src/shared/poll-for-credential'
 import { requestDeviceCode } from '../../src/shared/request-device-code'
 import { installConfiguredChromeMock } from '../install-configured-chrome-mock'
@@ -95,4 +96,10 @@ test('slow_down raises the interval instead of aborting', async () => {
     accessToken: 'ghu_example',
   })
   expect(fetched.calls).toHaveLength(2)
+})
+
+test('a wrong client id points at the setting, not at the build', () => {
+  expect(deviceFlowErrorMessage('incorrect_client_credentials')).toBe(
+    'The GitHub App client id is wrong. Check it on the options page.',
+  )
 })

@@ -1093,7 +1093,7 @@
       "count": 1
     },
     "code-policy/no-cross-module-deep-imports": {
-      "count": 2
+      "count": 3
     }
   },
   "tests/shared/fetch-clip-status.test.ts": {
