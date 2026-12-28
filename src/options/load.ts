@@ -2,6 +2,7 @@ import { imagesEnabled } from '../background/assets/images-enabled'
 import { defaultMachineName } from '../shared/default-machine-name'
 import { getCaptureToken } from '../shared/get-capture-token'
 import { getSettings } from '../shared/get-settings'
+import { hasPublicRepoConsent } from '../shared/has-public-repo-consent'
 import { element } from './element'
 import { field } from './field'
 import { renderAuth } from './render-auth'
@@ -27,6 +28,9 @@ export async function load(): Promise<void> {
     '\n',
   )
   field('downloadImages').checked = await imagesEnabled()
+  field('allowPublicRepo').checked =
+    settings !== null &&
+    (await hasPublicRepoConsent(settings.owner, settings.repo))
   ;(element('settings') as HTMLFieldSetElement).disabled = false
   await renderAuth()
   await renderFailedJobs()

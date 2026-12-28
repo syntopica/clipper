@@ -830,6 +830,11 @@
       "count": 1
     }
   },
+  "tests/background/public-destination.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 2
+    }
+  },
   "tests/background/report-failure.test.ts": {
     "code-policy/no-cross-module-deep-imports": {
       "count": 1
@@ -1027,6 +1032,11 @@
     },
     "code-policy/no-cross-module-deep-imports": {
       "count": 7
+    }
+  },
+  "tests/options/public-repo-consent.test.ts": {
+    "code-policy/no-cross-module-deep-imports": {
+      "count": 2
     }
   },
   "tests/options/save-settings.test.ts": {

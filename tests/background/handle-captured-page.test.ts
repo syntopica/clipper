@@ -26,6 +26,8 @@ function mockGithub(): { paths: string[] } {
   globalThis.fetch = vi.fn(
     async (url: string | URL | Request, init?: RequestInit) => {
       const href = String(url)
+      if (href.endsWith('/repos/o/r'))
+        return new Response('{"private":true}', { status: 200 })
       if (href.includes('/contents/'))
         return new Response('{"message":"Not Found"}', { status: 404 })
       if (href.includes('/git/ref/heads/'))
@@ -124,6 +126,8 @@ test('running the same job twice targets the same directory and stops as identic
   globalThis.fetch = vi.fn(
     async (url: string | URL | Request, init?: RequestInit) => {
       const href = String(url)
+      if (href.endsWith('/repos/o/r'))
+        return new Response('{"private":true}', { status: 200 })
       const contents = /\/contents\/(.+)\?ref=/.exec(href)
       if (contents) {
         const body = committed.get(contents[1] as string)

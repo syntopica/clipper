@@ -115,6 +115,7 @@ test('a capture is queued in IndexedDB, survives the worker being stopped, and i
         contentType: 'application/json',
         body: JSON.stringify(body),
       })
+    if (url.endsWith('/repos/o/r')) return json(200, { private: true })
     if (url.includes('/contents/')) return json(404, { message: 'Not Found' })
     if (url.endsWith('/git/blobs')) {
       if (blobFailures === 0) {

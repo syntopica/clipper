@@ -1,3 +1,4 @@
+import { hasPublicRepoConsent } from '../shared/has-public-repo-consent'
 import { parseHostnameList } from '../shared/parse-hostname-list'
 import { setCaptureToken } from '../shared/set-capture-token'
 import { setSettings } from '../shared/set-settings'
@@ -45,5 +46,10 @@ export async function saveSettings(): Promise<void> {
   // An empty capture token is valid and means the toolbar icon stays grey: the
   // extension clips exactly as it did before the icon knew anything.
   await setCaptureToken(field('captureToken').value.trim())
+  // The consent belongs to one destination; show whether it covers this one.
+  field('allowPublicRepo').checked = await hasPublicRepoConsent(
+    parsed.data.owner,
+    parsed.data.repo,
+  )
   say('Saved.')
 }

@@ -4,6 +4,7 @@ import { getSettings } from '../shared/get-settings'
 import { isDenylistedHostname } from '../shared/is-denylisted-hostname'
 import { matchesHostnameList } from '../shared/matches-hostname-list'
 import { NO_CLIP_ASSETS } from '../shared/no-clip-assets'
+import { assertDestinationAllowed } from './assert-destination-allowed'
 import type { ClipJob } from './clip-job'
 import { commitClip } from './commit-clip'
 import type { LoadAssets } from './queue/load-assets'
@@ -37,6 +38,8 @@ export async function handleCapturedPage(
     throw new Error(
       'not signed in to GitHub on this device - open the options page',
     )
+  const context = { token, owner: settings.owner, repo: settings.repo }
+  await assertDestinationAllowed(context)
   const assets = await loadAssets()
 
   const clip = await buildClipFiles({
@@ -57,10 +60,7 @@ export async function handleCapturedPage(
     assets,
   })
 
-  await commitClip(
-    { token, owner: settings.owner, repo: settings.repo },
-    { branch: settings.branch, clip },
-  )
+  await commitClip(context, { branch: settings.branch, clip })
 
   return { dirPath: clip.dirPath }
 }
