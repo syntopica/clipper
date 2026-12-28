@@ -9,6 +9,7 @@ import { listJobs } from '../../src/background/queue/list-jobs'
 import { putJob } from '../../src/background/queue/put-job'
 import { RETRY_ALARM_NAME } from '../../src/background/queue/retry-alarm-name'
 import { runQueuedJob } from '../../src/background/queue/run-queued-job'
+import { resumeQueue } from '../../src/background/resume-queue'
 import { installChromeMock, type ChromeMock } from '../chrome-mock'
 
 const payload = {
@@ -172,7 +173,6 @@ test('a retry is not due before its time', async () => {
 })
 
 test('resuming the queue commits a job left behind, and clears the alarm when nothing waits', async () => {
-  const { resumeQueue } = await import('../../src/background/resume-queue')
   Object.assign(chromeMock.sync.data, { owner: 'o', repo: 'r', branch: 'main' })
   chromeMock.local.data['machineName'] = 'm'
   chromeMock.local.data['githubCredential'] = {
@@ -185,6 +185,7 @@ test('resuming the queue commits a job left behind, and clears the alarm when no
   let refUpdates = 0
   globalThis.fetch = vi.fn(async (url: string | URL | Request) => {
     const href = String(url)
+    if (href.endsWith('/repos/o/r')) return new Response('{"private":true}')
     if (href.includes('/contents/')) return new Response('{}', { status: 404 })
     if (href.includes('/git/ref/heads/'))
       return new Response('{"object":{"sha":"c1"}}', { status: 200 })
@@ -275,4 +276,52 @@ test('a failure after the asset step keeps the assets, and the next attempt goes
     return { dirPath: 'x' }
   })
   expect(seen).toEqual(['uploading', { files: [], failures: [] }])
+})
+
+test('a page on a denied host is never stored', async () => {
+  chromeMock.sync.data['denylistedHostnames'] = [new URL(payload.url).host]
+  await expect(enqueueClipJob(newClipJob(payload), null)).rejects.toThrow(
+    /denylisted/,
+  )
+  expect(await listJobs()).toEqual([])
+})
+
+test('a queued page whose host is denied later is removed, failed or not', async () => {
+  await enqueueClipJob(newClipJob(payload), null)
+  await enqueueClipJob(
+    newClipJob({ ...payload, url: 'https://kept.example/a' }),
+    null,
+  )
+  for (const job of await listJobs()) {
+    await putJob({ ...job, state: 'permanent-failure' })
+  }
+
+  chromeMock.sync.data['denylistedHostnames'] = [new URL(payload.url).host]
+  await resumeQueue()
+
+  expect((await listJobs()).map((job) => job.payload.url)).toEqual([
+    'https://kept.example/a',
+  ])
+})
+
+test('a leased job arms the alarm for the moment its lease lapses', async () => {
+  const job = newClipJob(payload)
+  await enqueueClipJob(job, null)
+  await acquireLease(job.clipId, 'dead-worker', Date.now())
+  const [stored] = await listJobs()
+
+  await resumeQueue()
+
+  expect(chromeMock.alarms.get(RETRY_ALARM_NAME)).toBe(stored?.leaseExpiresAt)
+})
+
+test('the alarm is armed as soon as a job is leased', async () => {
+  const job = newClipJob(payload)
+  await enqueueClipJob(job, null)
+  let armed: number | undefined
+  await runQueuedJob(job.clipId, async () => {
+    armed = chromeMock.alarms.get(RETRY_ALARM_NAME)
+    return Promise.resolve({ dirPath: job.clipId })
+  })
+  expect(armed).toBeGreaterThan(Date.now())
 })

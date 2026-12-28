@@ -23,6 +23,12 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === RETRY_ALARM_NAME) resumeQueueSafely()
 })
 
+// Saved on the options page or synced from another device: resuming the queue
+// starts by deleting the pages the new list denies.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'sync' && 'denylistedHostnames' in changes) resumeQueueSafely()
+})
+
 chrome.action.onClicked.addListener((tab) => {
   if (tab.id !== undefined) beginCapture(tab.id)
 })

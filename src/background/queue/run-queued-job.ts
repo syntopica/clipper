@@ -29,6 +29,8 @@ export async function runQueuedJob(
 ): Promise<JobOutcome> {
   const leased = await acquireLease(clipId, WORKER_ID)
   if (leased === null) return { kind: 'skipped' }
+  // Armed now: a worker that dies mid-attempt cannot arm it afterwards.
+  await scheduleRetryAlarm()
 
   // The job as last persisted: a failure after the asset step must keep the
   // assets it stored, or the retry would fetch them again.
