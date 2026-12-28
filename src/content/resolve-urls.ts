@@ -41,9 +41,13 @@ function resolveSrcset(element: Element, baseUri: string): void {
 }
 
 export function resolveUrls(html: string, baseUri: string): string {
-  const container = document.createElement('div')
+  // A template is inert. In a <div> of the page, an `onerror` from a frame
+  // whose sandbox forbids scripts would run here.
+  const container = document.createElement('template')
   container.innerHTML = html
-  for (const element of container.querySelectorAll('[href], [src], [srcset]')) {
+  for (const element of container.content.querySelectorAll(
+    '[href], [src], [srcset]',
+  )) {
     resolveAttribute(element, 'href', baseUri)
     resolveAttribute(element, 'src', baseUri)
     resolveSrcset(element, baseUri)

@@ -80,3 +80,17 @@ test('returns the selection of the focused frame, with links of that frame', () 
     'see <a href="https://frame.example/docs/page">this</a>',
   )
 })
+
+test('parses the html of a frame without loading or running it', () => {
+  document.body.innerHTML = '<iframe></iframe>'
+  const iframe = found(document.querySelector('iframe'))
+  const frame = found(iframe.contentDocument)
+  frame.body.innerHTML = '<p>see <img src="x" onerror="alert(1)"></p>'
+  iframe.focus()
+  found(frame.getSelection()).selectAllChildren(frame.body)
+  const parents = vi.spyOn(document, 'createElement')
+
+  expect(getSelectionHtml(window)).toContain('<img')
+  expect(parents.mock.calls).toEqual([['template']])
+  parents.mockRestore()
+})
