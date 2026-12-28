@@ -10,7 +10,9 @@ type ClipDirNameInput = {
 
 export function clipDirName(input: ClipDirNameInput): string {
   const date = input.clippedAt.slice(0, 10)
-  const suffix = input.clipId.slice(0, 8).toLowerCase()
+  // The end of a ULID is random; its start is the time, shared by every clip
+  // made within about a second.
+  const suffix = input.clipId.slice(-8).toLowerCase()
   const site = slugify(input.site)
     .slice(0, LIMITS.MAX_SITE_SLUG_CHARS)
     .replace(/-+$/, '')

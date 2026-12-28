@@ -29,7 +29,7 @@ const input = {
 test('emits exactly the four clip files under a sharded pending path', async () => {
   const clip = await buildClipFiles(input)
   expect(clip.dirPath).toBe(
-    'clips/pending/2026/07/2026-07-26-example-com-agents-are-just-tools-01j3abcd',
+    'clips/pending/2026/07/2026-07-26-example-com-agents-are-just-tools-9abcdefg',
   )
   expect(Object.keys(clip.files).sort()).toEqual([
     `${clip.dirPath}/index.md`,
