@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-80eee362-7fc5-4885-a89f-7cc3d9e6b8f7",
   "title": "Clip only the selection when it is inside a frame or a form field",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -13,5 +13,10 @@
   ],
   "done_when": [
     "A selection in a same-origin frame or a text field clips only that text, or the popup says the whole page will be clipped before it uploads"
+  ],
+  "closed": "2026-12-28",
+  "result": "Clip only the selection when it is inside a frame or a form field",
+  "evidence": [
+    "A selection in a text field, in an open shadow root or in a same-origin frame clips only that text; four tests, and a run in the isolated world of a real Chromium for page, field, password, frame, frame field and back to the page"
   ]
 }

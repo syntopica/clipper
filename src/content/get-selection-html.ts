@@ -1,11 +1,17 @@
+import { focusedElement } from './focused-element'
+import { focusedWindows } from './focused-windows'
+import { resolveUrls } from './resolve-urls'
+import { selectedFieldHtml } from './selected-field-html'
+import { selectedRangeHtml } from './selected-range-html'
+
+// The page's own selection does not include what is selected in a frame or a
+// form field, so the focused ones are read first.
 export function getSelectionHtml(win: Window): string | null {
-  const selection = win.getSelection()
-  if (!selection || selection.isCollapsed || selection.rangeCount === 0)
-    return null
-  const container = win.document.createElement('div')
-  for (let index = 0; index < selection.rangeCount; index += 1) {
-    container.appendChild(selection.getRangeAt(index).cloneContents())
+  for (const candidate of focusedWindows(win)) {
+    const focused = focusedElement(candidate.document)
+    const html =
+      (focused && selectedFieldHtml(focused)) ?? selectedRangeHtml(candidate)
+    if (html) return resolveUrls(html, candidate.document.baseURI)
   }
-  const html = container.innerHTML.trim()
-  return html.length > 0 ? html : null
+  return null
 }
