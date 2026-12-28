@@ -69,3 +69,19 @@ test('a Request object is checked by its url, not passed through', async () => {
   ).rejects.toThrow('blocked a cross-origin request to evil.example')
   expect(spy.calls).toEqual([])
 })
+
+// A redirect could land on another host, and by the time the final url can be
+// read the request has already reached it.
+test('a redirect is never followed', async () => {
+  const modes: Array<RequestRedirect | undefined> = []
+  globalThis.fetch = async (_input, init) => {
+    modes.push(init?.redirect)
+    return Promise.resolve(new Response('ok'))
+  }
+
+  await sameOriginFetch('example.com')('https://example.com/x', {
+    redirect: 'follow',
+  })
+
+  expect(modes).toEqual(['error'])
+})

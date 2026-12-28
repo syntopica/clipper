@@ -26,6 +26,8 @@ export function sameOriginFetch(pageHostname: string): typeof globalThis.fetch {
         new Error(`extraction blocked a cross-origin request to ${hostname}`),
       )
     }
-    return fetch(input, init)
+    // A redirect can leave the page's host, and by the time the final url is
+    // readable the request has already been made - so none is followed.
+    return fetch(input, { ...init, redirect: 'error' })
   }
 }
