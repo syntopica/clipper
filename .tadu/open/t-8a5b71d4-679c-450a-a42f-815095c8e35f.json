@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-8a5b71d4-679c-450a-a42f-815095c8e35f",
+  "title": "Avoid clip path collisions on the first 8 ID characters",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "Two clips can share the shortened ID in their path.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-2a9505a1-e3cc-4a1a-a5cc-23bb1e9d31bc",
+  "title": "Check the destination repository's visibility before uploading",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "The visibility of the destination is not checked, and queued jobs follow settings changed after the save.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

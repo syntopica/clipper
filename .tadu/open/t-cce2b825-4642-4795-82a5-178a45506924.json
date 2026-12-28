@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-cce2b825-4642-4795-82a5-178a45506924",
+  "title": "Schedule a retry when an upload lease expires",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "An expired lease does not schedule a wake-up, so the job waits for another event.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}
