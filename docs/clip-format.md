@@ -3,7 +3,7 @@
 Open `index.md` to read a clip. The other files let you inspect the source, compare saves or process the clip with a separate tool. Clipper writes one directory per new clip under `clips/pending/YYYY/MM/`.
 
 ```text
-YYYY-MM-DD-<site>-<title>-<first-eight-id-characters>/
+YYYY-MM-DD-<site>-<title>-<last-eight-id-characters>/
   index.md
   metadata.json
   state.json
@@ -11,7 +11,7 @@ YYYY-MM-DD-<site>-<title>-<first-eight-id-characters>/
   assets/
 ```
 
-The date uses UTC. Clipper turns the site and title into short, filename-safe text, limits the site to 32 characters and fits the directory name into 96 characters. An empty title slug drops out of the name. The suffix uses the first eight characters of the lowercase clip ID. The [snapshot](#html-snapshot) and [images](#images) are optional.
+The date uses UTC. Clipper turns the site and title into short, filename-safe text, limits the site to 32 characters and fits the directory name into 96 characters. An empty title slug drops out of the name. The suffix uses the last eight characters of the lowercase clip ID, the random end of the ULID. Clips saved by version 1.0.1 and earlier use the first eight and keep those paths. The [snapshot](#html-snapshot) and [images](#images) are optional.
 
 ## Markdown and metadata
 
@@ -34,7 +34,7 @@ The full original URL remains in both files. Avoid clipping URLs that contain se
 ## Extraction
 
 1. On X, Clipper first expands links in the live page. Scripts on X and Twitter observe GraphQL responses the page loads and keep the longest available text per post in the tab. When you clip, Clipper can restore truncated text and missing posts in a thread. This changes the visible page. If the scripts missed a post, the clip can be incomplete.
-2. A nonempty selection supplies the main text (`selection`). Otherwise [Defuddle](https://github.com/kepano/defuddle) runs on the live page. It needs markers such as `data-testid` on X and the `octolytics-url` meta tag on GitHub that sanitizing would remove.
+2. A nonempty selection supplies the main text (`selection`), and then nothing else from the page body goes into the clip. A selection inside a frame or a form field is not seen, so the whole page is clipped. Otherwise [Defuddle](https://github.com/kepano/defuddle) runs on the live page. It needs markers such as `data-testid` on X and the `octolytics-url` meta tag on GitHub that sanitizing would remove.
 3. If Defuddle returns fewer than 100 characters of trimmed text or fails, Clipper tries `article`, `main` (including `role="main"`), `body`, then plain text (`innertext`).
 4. Clipper resolves relative links, chooses image sources and sanitizes the extracted HTML with DOMPurify. It removes scripts, styles, embedded frames and form controls. Turndown converts the result to GitHub Flavored Markdown. Clipper then checks for missing links.
 
@@ -42,7 +42,7 @@ Clipper switched from Mozilla Readability to Defuddle for its site-specific extr
 
 ### Network requests during extraction
 
-The [fetch wrapper](../src/content/same-origin-fetch.ts) compares the initial request hostname with the hostname of the document's base URL. It does not check the scheme, port or final redirect destination. This is separate from the stricter image download policy.
+The [fetch wrapper](../src/content/same-origin-fetch.ts) compares the initial request hostname with the hostname of the document's base URL. It does not check the scheme or port. It follows no redirect. This is separate from the stricter image download policy.
 
 On a typical YouTube watch page, Defuddle can request player data, chapters and caption XML from the same host. It may open the transcript panel and wait for text. A transcript can include a `## Transcript` heading, `###` chapter headings and timestamped paragraphs. If the asynchronous parser fails or takes over 15 seconds, Clipper tries the synchronous parser. A clip can arrive without a transcript.
 
@@ -52,7 +52,7 @@ On X, the hostname check normally blocks requests to `publish.twitter.com` and `
 
 Extractors sometimes drop real links along with navigation. Readability once dropped a list of URL-labeled links from an X post, leaving the description without its destinations. Defuddle kept those links. Other pages can lose a related-links section such as "See also".
 
-Clipper scans the whole document for links with URL-like labels, even when you selected text. It appends up to 100 missing HTTP or HTTPS destinations under `## Links removed by the extractor`. It skips duplicates and links it can find in the extracted HTML. A label like "Read more" does not qualify.
+Unless you selected text, Clipper scans the whole document for links with URL-like labels. It appends up to 100 missing HTTP or HTTPS destinations under `## Links removed by the extractor`. It skips duplicates and links it can find in the extracted HTML. A label like "Read more" does not qualify.
 
 For YouTube description links, Clipper checks the `q` parameter of `/redirect` on `www.youtube.com` and `m.youtube.com`. This recovers the destination even when the visible label is short, avoids saving an expiring redirect token and helps identify duplicates.
 
@@ -62,8 +62,8 @@ Check `snapshot_mode` to see what `source.html` holds.
 
 | Value | Result |
 | --- | --- |
-| `sanitized` | The cleaned page body, even for a selection. DOMPurify drops the outer HTML element, head, title and document language attribute. |
-| `extracted` | The cleaned fragment used to make the Markdown when the cleaned page exceeds 950,000 bytes. |
+| `sanitized` | The cleaned page body. A selection never produces this mode. DOMPurify drops the outer HTML element, head, title and document language attribute. |
+| `extracted` | The cleaned fragment used to make the Markdown: the selection, or the extracted text when the cleaned page exceeds 950,000 bytes. |
 | `omitted` | The fragment also exceeded 950,000 bytes. Clipper leaves out `source.html` and can still save the other files. |
 
 The [size limits](../src/shared/limits.ts) also cap the normalized Markdown body at 950,000 bytes and all clip files together at 15,000,000 bytes. Exceeding either limit fails the clip.
@@ -100,11 +100,11 @@ After extraction and before downloading images or uploading files, Clipper saves
 - A successful commit removes the job.
 - A network failure, HTTP 429, rate-limited 403, server error or repeated branch conflict can leave a `transient-failure`. Clipper schedules a Chrome alarm using GitHub's `Retry-After` with a 30-second minimum. Otherwise it starts at 30 seconds and doubles the delay up to one hour.
 - After 30 unsuccessful attempts, or for problems such as missing settings, revoked access, a blocked host or a conflicting clip, the job waits in `permanent-failure`. See [Failed clips](setup.md#failed-clips) to retry or discard it.
-- Startup, installation, updates and retry alarms resume due jobs. An interrupted upload becomes eligible when the lease expires. Expiration alone does not wake the worker.
+- Startup, installation, updates and retry alarms resume due jobs. An interrupted upload becomes eligible when the lease expires. An alarm set for that moment wakes the worker.
 
 ### GitHub writes and duplicate clips
 
-The worker checks for `metadata.json` at the target path before sending any files. Matching `clip_id` and `content_sha256` mean the job already landed. The retry finishes without another commit. A mismatch raises `ClipConflictError`. Two quick saves with the same site and title can share the short ID prefix and collide.
+The worker checks for `metadata.json` at the target path before sending any files. Matching `clip_id` and `content_sha256` mean the job already landed. The retry finishes without another commit. A mismatch raises `ClipConflictError`.
 
 The hash covers the normalized Markdown body after image links change, excluding the YAML header. Identical bodies have the same hash across captures, so another tool can find duplicates later. Clipper does not search other folders for that hash.
 

@@ -6,9 +6,9 @@ It has no server of its own, no analytics and no advertising.
 ## What it reads
 
 When you click the toolbar icon or press the keyboard shortcut, it reads the
-page's URL, title, metadata and content. If you selected text, the Markdown holds
-your selection, but the clip can still include a cleaned copy of the whole page
-in `source.html` and links from outside the selection.
+page's URL, title, metadata and content. If you selected text, the clip holds only
+your selection, as Markdown and as cleaned HTML in `source.html`, plus that URL,
+title and metadata.
 
 Before you clip, it reads two other things. On x.com and twitter.com it keeps the
 post data the page itself loads, so that a clipped thread is complete; that data
@@ -20,8 +20,10 @@ which it uses only for the optional capture service described below.
 The clip is committed to the GitHub repository you name on the options page,
 through GitHub's API, using a GitHub App authorization you grant from the same
 page. It includes the page's full original URL and the machine name you set.
-Anyone who can read that repository can read the clip. The extension does not
-check that the repository is private.
+Anyone who can read that repository can read the clip. Before each upload the
+extension asks GitHub whether the repository is private, and uploads nothing if
+it is not or the question fails. You can allow one non-private repository on the
+options page; it is then not asked about.
 
 If you also configure a capture service (an origin you deploy yourself)
 and its token, the extension sends that service the URL of each tab you open,
@@ -49,10 +51,11 @@ they did when the page displayed it.
   storage on this device only.
 - Clips waiting to be committed, with their downloaded images, in the
   extension's local database, until they are committed or you discard them
-  under "Failed clips" on the options page. This includes a page on a denied host
-  if you try to clip it: the clip is never uploaded, but it stays on this device
-  until you discard it.
-- Whether images are downloaded, on this device only.
+  under "Failed clips" on the options page. A page on a denied host is not
+  stored, and adding a host to your denylist deletes the clips already waiting
+  from it.
+- Whether images are downloaded, and the non-private repository you allowed, if
+  any, on this device only.
 
 ## Sharing
 

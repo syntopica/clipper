@@ -27,14 +27,14 @@ You need desktop Chrome, a GitHub account and permission to register and install
    ```
 
 3. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select `dist/`. Chrome lists it as **brain clipper**. Pin it to the toolbar.
-4. Create a **private** GitHub repository for your clips. Add a README when you create it so the branch exists. Check the visibility yourself. Clipper writes directly to the branch without checking whether the repository is private.
+4. Create a **private** GitHub repository for your clips. Add a README when you create it so the branch exists. Clipper writes directly to the branch. Before each upload it asks GitHub who can read the repository and refuses one that is not private, unless you allow that repository in Options.
 5. [Register your GitHub App](https://github.com/syntopica/clipper/blob/main/docs/setup.md#register-the-app). Enable device flow, keep token expiration on, turn off webhooks and grant **Contents** read and write access. Install the app on the clips repository alone.
 6. Right-click the extension and choose **Options**. Enter the owner, repository name, branch and app **Client ID**. Keep the suggested machine name or edit it. Leave both capture service fields blank. Click **Save**, then **Sign in with GitHub**.
 7. Enter the displayed code in the GitHub tab and approve access. Leave Options open until you see `Signed in.`
 
 ## Save your first page
 
-Use a public article you are comfortable saving in full. **Selecting text does not keep the rest of the page private.** The HTML snapshot can include the whole page body, and Clipper can add links from outside your selection to the Markdown.
+If you select text before clicking, the clip holds that selection plus the page's URL, title and other metadata, not the rest of the page. Without a selection it holds the whole page.
 
 Click the toolbar icon or press `Cmd+Shift+S` on macOS or `Ctrl+Shift+S` elsewhere. When the badge says `ok`, open the latest commit in your clips repository and look for `index.md` under `clips/pending/`.
 
@@ -80,7 +80,7 @@ Use a bookmark if you only need the link. For an exact picture of the page, take
 - **Tabs.** The `tabs` permission lets Clipper read URLs as you browse. If you set up the optional capture service, it can receive full tab URLs, including query strings, even for pages you never clip.
 - **Images.** Enabling downloads asks for access to all HTTPS sites. Image hosts receive requests without cookies. Turning downloads off leaves the permission in place until you remove it in Chrome.
 
-Use **Never clip these hosts** in Options to extend the built-in list of mail, banking and payment sites. The list is incomplete. It blocks uploads, but a page you try to clip can still enter the local queue. See [host rules and storage](https://github.com/syntopica/clipper/blob/main/docs/setup.md#host-rules) for what the checks cover.
+Use **Never clip these hosts** in Options to extend the built-in list of mail, banking and payment sites. The list is incomplete. A page on a listed host is neither uploaded nor queued, and adding a host deletes the jobs already queued for it. See [host rules and storage](https://github.com/syntopica/clipper/blob/main/docs/setup.md#host-rules) for what the checks cover.
 
 ## Where it fits in Syntopica
 

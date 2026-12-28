@@ -1,6 +1,6 @@
 # Set up Clipper and recover failed clips
 
-Start with the [installation steps](../README.md#install). Clipper needs a branch that already has a commit. If the repository is empty, create a README on GitHub first. Check that the repository is private and that its branch rules allow direct updates.
+Start with the [installation steps](../README.md#install). Clipper needs a branch that already has a commit. If the repository is empty, create a README on GitHub first. Use a private repository whose branch rules allow direct updates. Clipper asks GitHub before each upload and refuses a repository that is not private, including an `internal` one. To use such a repository anyway, save the settings and tick **Upload to the saved repository even though it is not private**.
 
 ## Register the app
 
@@ -49,7 +49,7 @@ Each box takes one bare hostname per line, such as `example.org`. An entry inclu
 
 The built-in checks also reject localhost and its subdomains, `.local` names, loopback and private or link-local address literals. The [IPv4 checks](../src/shared/is-private-ipv4.ts) cover 0/8, 127/8, 10/8, 172.16/12, 192.168/16 and 169.254/16. The [IPv6 checks](../src/shared/is-private-ipv6.ts) include unique-local and IPv4-mapped private addresses. Clipper checks names and literals. A public name can still resolve to a private address.
 
-**The upload check happens after extraction and local storage.** If you invoke Clipper on a blocked page, it can read the page and keep a failed job. Open **Failed clips** and choose **Discard** to remove that local copy. Page host rules do not filter links in other clips or act as a custom blocklist for [image downloads](clip-format.md#images).
+**A blocked page is read but not stored.** If you invoke Clipper on one, the page is extracted in the tab, then dropped before it reaches the local queue. Adding a host also deletes the jobs already queued for it, on this device and on others that sync the list. Page host rules do not filter links in other clips or act as a custom blocklist for [image downloads](clip-format.md#images).
 
 ## Permissions and storage
 

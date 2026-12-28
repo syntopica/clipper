@@ -26,7 +26,7 @@ Save web pages as clean Markdown in a private GitHub repository you own.
 Use brain clipper to save an article from Chrome. Click the toolbar icon or press Cmd+Shift+S on macOS or Ctrl+Shift+S elsewhere.
 
 - Defuddle extracts article text and handles sites such as X, Reddit, YouTube, GitHub, Hacker News, Substack and Wikipedia.
-- Select text to choose the main part of the Markdown. The clip can still include the full page body as sanitized HTML and links outside your selection.
+- Select text to clip only that selection, with the page's URL, title and other metadata.
 - Each new clip saves the Markdown, metadata, state and any snapshot or images together in one commit. The metadata includes the URL, title, capture time, extractor and any available author and publication date.
 - Images link to their original hosts by default. You can turn on downloads to keep local copies of supported images in the repository.
 - Clipper queues clips locally and retries temporary upload failures. Open Options to retry or discard failed clips.
@@ -46,7 +46,7 @@ Save a web page you choose as Markdown in a GitHub repository you own.
 - `tabs` lets Clipper read tab URLs to show saved status when a capture service is configured. Clipper opens the GitHub sign-in page in a new tab.
 - `storage` holds settings, authorization data and a status cache. `alarms` schedules retries.
 - `offscreen` provides a document to clean SVG images when downloads are on. The worker has no document of its own.
-- Access to `api.github.com` lets Clipper display your login and commit clips. Access to `github.com` supports device sign-in and token renewal.
+- Access to `api.github.com` lets Clipper display your login and commit clips. Before an upload it also asks whether the repository is private. Access to `github.com` supports device sign-in and token renewal.
 - Optional `https://*/*` access lets Clipper request one origin when you save a capture service, or all HTTPS sites when you enable image downloads. The page determines which image hosts are needed. Image requests omit cookies and require standard HTTPS. Clipper blocks local hostnames and private address literals. It cannot check DNS resolution.
 - Content scripts on x.com, twitter.com and mobile.twitter.com keep post data in the tab as the page loads. Clipper uses it to restore missing thread text when you clip.
 - The package includes all extension code. Clipper loads no remote code.
