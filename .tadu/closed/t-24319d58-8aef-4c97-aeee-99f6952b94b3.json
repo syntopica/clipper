@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-24319d58-8aef-4c97-aeee-99f6952b94b3",
   "title": "Check the final hostname after a redirect in same-origin-fetch",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "`same-origin-fetch.ts` checks only the initial hostname.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Check the final hostname after a redirect in same-origin-fetch",
+  "evidence": [
+    "Commit 5ee3cdc on origin/main: same-origin fetch uses redirect 'error'. Regression test failed before the fix and passes after; pnpm check:ci and pnpm e2e (6/6) green."
   ]
 }

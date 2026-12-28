@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-cce2b825-4642-4795-82a5-178a45506924",
   "title": "Schedule a retry when an upload lease expires",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "An expired lease does not schedule a wake-up, so the job waits for another event.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Schedule a retry when an upload lease expires",
+  "evidence": [
+    "Commit 5b07252 on origin/main: the retry alarm covers lease expiry and is armed when a job is leased. Regression test failed before the fix and passes after; pnpm check:ci and pnpm e2e (6/6) green."
   ]
 }

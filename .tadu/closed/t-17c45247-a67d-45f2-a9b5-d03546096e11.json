@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-17c45247-a67d-45f2-a9b5-d03546096e11",
   "title": "Correct the client ID message in the device flow error",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "low",
@@ -11,5 +11,10 @@
   "notes": [
     "`device-flow-error-message.ts` calls the client ID a build setting.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Correct the client ID message in the device flow error",
+  "evidence": [
+    "Commit 94231ac on origin/main: message points at the options page setting. Regression test failed before the fix and passes after; pnpm check:ci and pnpm e2e (6/6) green."
   ]
 }

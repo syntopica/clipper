@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8a5b71d4-679c-450a-a42f-815095c8e35f",
   "title": "Avoid clip path collisions on the first 8 ID characters",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "Two clips can share the shortened ID in their path.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Avoid clip path collisions on the first 8 ID characters",
+  "evidence": [
+    "Commit 774b938 on origin/main: clip directory suffix is the last 8 ULID characters; existing paths unchanged. Regression test failed before the fix and passes after; pnpm check:ci and pnpm e2e (6/6) green."
   ]
 }

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-2a9505a1-e3cc-4a1a-a5cc-23bb1e9d31bc",
   "title": "Check the destination repository's visibility before uploading",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "high",
@@ -11,5 +11,10 @@
   "notes": [
     "The visibility of the destination is not checked, and queued jobs follow settings changed after the save.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Check the destination repository's visibility before uploading",
+  "evidence": [
+    "Commit bd0f9d0 on origin/main: repository lookup before upload refuses public, internal or unknown visibility unless the user allowed that owner/repo on the options page; no new permission. Regression test failed before the fix and passes after; pnpm check:ci and pnpm e2e (6/6) green. Not checked against live GitHub."
   ]
 }

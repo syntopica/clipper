@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-2f8737a1-3cf3-4bd7-810d-36573896844e",
   "title": "Remove a denied page from the local queue",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "A page whose host is later denied stays in the queue on disk.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Remove a denied page from the local queue",
+  "evidence": [
+    "Commit 5b07252 on origin/main: denied hosts are not queued and their queued jobs are deleted on resume and on denylist change. Regression test failed before the fix and passes after; pnpm check:ci and pnpm e2e (6/6) green."
   ]
 }

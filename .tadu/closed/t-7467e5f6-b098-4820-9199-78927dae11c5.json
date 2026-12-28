@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-7467e5f6-b098-4820-9199-78927dae11c5",
   "title": "Upload only the selection when the user clips a selection",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "high",
@@ -11,5 +11,10 @@
   "notes": [
     "A selection clip still uploads the whole page in `source.html` and unrelated links. See `build-captured-payload.ts` and `dropped-content-links.ts`. The privacy policy states the current behavior.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Upload only the selection when the user clips a selection",
+  "evidence": [
+    "Commit fa29508 on origin/main: a selection clip holds only the selection plus page metadata; docs in 2c208db. Regression test failed before the fix and passes after; pnpm check:ci and pnpm e2e (6/6) green."
   ]
 }
