@@ -5,6 +5,7 @@ import { isDenylistedHostname } from '../shared/is-denylisted-hostname'
 import { matchesHostnameList } from '../shared/matches-hostname-list'
 import { NO_CLIP_ASSETS } from '../shared/no-clip-assets'
 import { assertDestinationAllowed } from './assert-destination-allowed'
+import { assertHostAllowed } from './assert-host-allowed'
 import type { ClipJob } from './clip-job'
 import { commitClip } from './commit-clip'
 import type { LoadAssets } from './queue/load-assets'
@@ -60,6 +61,9 @@ export async function handleCapturedPage(
     assets,
   })
 
+  // Asked again: preparing the clip takes long enough for either to change.
+  await assertHostAllowed(hostname)
+  await assertDestinationAllowed(context)
   await commitClip(context, { branch: settings.branch, clip })
 
   return { dirPath: clip.dirPath }

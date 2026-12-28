@@ -49,7 +49,7 @@ Each box takes one bare hostname per line, such as `example.org`. An entry inclu
 
 The built-in checks also reject localhost and its subdomains, `.local` names, loopback and private or link-local address literals. The [IPv4 checks](../src/shared/is-private-ipv4.ts) cover 0/8, 127/8, 10/8, 172.16/12, 192.168/16 and 169.254/16. The [IPv6 checks](../src/shared/is-private-ipv6.ts) include unique-local and IPv4-mapped private addresses. Clipper checks names and literals. A public name can still resolve to a private address.
 
-**A blocked page is read but not stored.** If you invoke Clipper on one, the page is extracted in the tab, then dropped before it reaches the local queue. Adding a host also deletes the jobs already queued for it, on this device and on others that sync the list. Page host rules do not filter links in other clips or act as a custom blocklist for [image downloads](clip-format.md#images).
+**A blocked page is read but not stored.** If you invoke Clipper on one, the page is extracted in the tab, then dropped before it reaches the local queue. Adding a host also deletes the jobs already queued for it, on this device and on others that sync the list. The list is read again just before the commit, and nothing is queued or uploaded while the stored list cannot be read. Page host rules do not filter links in other clips or act as a custom blocklist for [image downloads](clip-format.md#images).
 
 ## Permissions and storage
 

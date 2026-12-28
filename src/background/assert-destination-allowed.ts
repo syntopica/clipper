@@ -12,7 +12,8 @@ export async function assertDestinationAllowed(
   context: GithubContext,
 ): Promise<void> {
   if (await hasPublicRepoConsent(context.owner, context.repo)) return
-  const response = await githubFetch(context, '')
+  // GitHub lets this answer be cached; a stale `private` must not count.
+  const response = await githubFetch(context, '', { cache: 'no-store' })
   if (!response.ok) throw new GithubRequestError('repository lookup', response)
   const repository = (await response.json()) as RepositoryVisibility
   if (repository.private === true && repository.visibility !== 'internal')

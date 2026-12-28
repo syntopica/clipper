@@ -95,7 +95,7 @@ An individual failure leaves the remote URL in place. The clip can still succeed
 
 The worker ignores a second invocation in the same tab during script injection and for five seconds afterward. Each accepted capture gets a fresh ULID and UTC timestamp. The queue does not merge separate captures.
 
-After extraction and before downloading images or uploading files, Clipper saves the payload as `captured` in the local `clip-queue` IndexedDB database. Each attempt leases the job for five minutes and tries to keep the worker alive. Clipper stores prepared images with the job as it moves from `fetching-assets` to `ready` to `uploading`. Retrying with the same images keeps the Markdown paths and hash stable.
+After extraction and before downloading images or uploading files, Clipper saves the payload as `captured` in the local `clip-queue` IndexedDB database. Each attempt leases the job for five minutes and tries to keep the worker alive. Clipper stores prepared images with the job as it moves from `fetching-assets` to `ready` to `uploading`. Retrying with the same images keeps the Markdown paths and hash stable. An attempt writes its progress back only while the job still exists and is leased to it, so a job deleted meanwhile stays deleted.
 
 - A successful commit removes the job.
 - A network failure, HTTP 429, rate-limited 403, server error or repeated branch conflict can leave a `transient-failure`. Clipper schedules a Chrome alarm using GitHub's `Retry-After` with a 30-second minimum. Otherwise it starts at 30 seconds and doubles the delay up to one hour.

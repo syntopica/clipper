@@ -32,6 +32,7 @@ function configured(consent?: string) {
     login: 'x',
   }
   if (consent !== undefined) stores.local.data['publicRepoConsent'] = consent
+  return stores
 }
 
 // Answers the repository lookup with `repository`; every other call is recorded.
@@ -40,7 +41,7 @@ function mockGithub(repository: Response): string[] {
   globalThis.fetch = vi.fn(async (input: string | URL | Request) => {
     const { url } = new Request(input)
     if (url === 'https://api.github.com/repos/O/r')
-      return Promise.resolve(repository)
+      return Promise.resolve(repository.clone())
     calls.push(url)
     return Promise.resolve(new Response('{}', { status: 599 }))
   })
@@ -85,4 +86,40 @@ test('consent for another repository does not carry over', async () => {
   mockGithub(new Response('{"private":false}'))
 
   await expect(handleCapturedPage(job)).rejects.toThrow(/is not private/)
+})
+
+test('a repository made public while the clip is prepared gets nothing', async () => {
+  configured()
+  const calls: string[] = []
+  const caching: Array<RequestCache | undefined> = []
+  globalThis.fetch = vi.fn(
+    async (input: string | URL | Request, init?: RequestInit) => {
+      const { url } = new Request(input)
+      if (url !== 'https://api.github.com/repos/O/r') calls.push(url)
+      caching.push(init?.cache)
+      return Promise.resolve(
+        new Response(`{"private":${String(caching.length === 1)}}`),
+      )
+    },
+  )
+
+  await expect(handleCapturedPage(job)).rejects.toThrow(/is not private/)
+  expect(calls).toEqual([])
+  expect(caching).toEqual(['no-store', 'no-store'])
+})
+
+test.each([
+  ['added to the denylist', ['example.com']],
+  ['covered by an unreadable denylist', 'example.com'],
+])('a host %s while the clip is prepared gets nothing', async (_, list) => {
+  const stores = configured()
+  const calls = mockGithub(new Response('{"private":true}'))
+
+  await expect(
+    handleCapturedPage(job, async () => {
+      stores.sync.data['denylistedHostnames'] = list
+      return Promise.resolve({ files: [], failures: [] })
+    }),
+  ).rejects.toThrow(/denylist/)
+  expect(calls).toEqual([])
 })

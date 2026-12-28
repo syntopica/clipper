@@ -8,7 +8,7 @@ import { jobFailureKind } from './job-failure-kind'
 import type { JobOutcome } from './job-outcome'
 import type { LoadAssets } from './load-assets'
 import { MAX_JOB_ATTEMPTS } from './max-job-attempts'
-import { putJob } from './put-job'
+import { putLeasedJob } from './put-leased-job'
 import type { QueuedClipJob } from './queued-clip-job'
 import { retryDelayMs } from './retry-delay-ms'
 import { scheduleRetryAlarm } from './schedule-retry-alarm'
@@ -62,7 +62,7 @@ export async function runQueuedJob(
         state: 'transient-failure' as const,
         nextAttemptAt: Date.now() + retryDelayMs(error, job.attemptCount),
       }
-      await putJob(retrying)
+      await putLeasedJob(WORKER_ID, retrying)
       await scheduleRetryAlarm()
       return { kind: 'retrying', job: retrying, error }
     }
@@ -71,7 +71,7 @@ export async function runQueuedJob(
       state: 'permanent-failure' as const,
       nextAttemptAt: null,
     }
-    await putJob(failed)
+    await putLeasedJob(WORKER_ID, failed)
     return { kind: 'failed', job: failed, error }
   }
 }

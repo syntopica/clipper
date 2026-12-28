@@ -3,6 +3,7 @@ import { ClipConflictError } from '../../src/background/clip-conflict-error'
 import { GithubRequestError } from '../../src/background/github-request-error'
 import { newClipJob } from '../../src/background/new-clip-job'
 import { acquireLease } from '../../src/background/queue/acquire-lease'
+import { deleteJob } from '../../src/background/queue/delete-job'
 import { enqueueClipJob } from '../../src/background/queue/enqueue-clip-job'
 import { LEASE_MS } from '../../src/background/queue/lease-ms'
 import { listJobs } from '../../src/background/queue/list-jobs'
@@ -324,4 +325,39 @@ test('the alarm is armed as soon as a job is leased', async () => {
     return Promise.resolve({ dirPath: job.clipId })
   })
   expect(armed).toBeGreaterThan(Date.now())
+})
+
+test('nothing is queued while the denylist cannot be read', async () => {
+  chromeMock.sync.data['denylistedHostnames'] = 'not a list'
+  await expect(enqueueClipJob(newClipJob(payload), null)).rejects.toThrow(
+    /denylist/,
+  )
+  expect(await listJobs()).toEqual([])
+})
+
+test.each([503, 422])(
+  'a job deleted mid-attempt is not written back after a %i',
+  async (status) => {
+    const job = newClipJob(payload)
+    await enqueueClipJob(job, null)
+    await runQueuedJob(job.clipId, async (_job, loadAssets) => {
+      await deleteJob(job.clipId)
+      await loadAssets()
+      throw new GithubRequestError('x', new Response('{}', { status }))
+    })
+    expect(await listJobs()).toEqual([])
+  },
+)
+
+test('a worker that lost its lease does not overwrite the new holder', async () => {
+  const job = newClipJob(payload)
+  await enqueueClipJob(job, null)
+  await runQueuedJob(job.clipId, async () => {
+    const [stored] = await listJobs()
+    if (stored) await putJob({ ...stored, leaseOwner: 'another-worker' })
+    throw new GithubRequestError('x', new Response('{}', { status: 503 }))
+  })
+  const [kept] = await listJobs()
+  expect(kept?.leaseOwner).toBe('another-worker')
+  expect(kept?.lastError).toBeNull()
 })
