@@ -10,11 +10,16 @@
   "created": "2026-12-28",
   "notes": [
     "A page whose host is later denied stays in the queue on disk.",
-    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing.",
+    "",
+    "Reopened 2026-12-28: A review of the first fix found gaps: cached or stale checks, fail-open denylist, write-back of deleted jobs.",
+    "- Was done, closed 2026-12-28.",
+    "- Result: Remove a denied page from the local queue",
+    "- Evidence: Commit 5b07252 on origin/main: denied hosts are not queued and their queued jobs are deleted on resume and on denylist change. Regression test failed before the fix and passes after; pnpm check:ci and pnpm e2e (6/6) green."
   ],
   "closed": "2026-12-28",
   "result": "Remove a denied page from the local queue",
   "evidence": [
-    "Commit 5b07252 on origin/main: denied hosts are not queued and their queued jobs are deleted on resume and on denylist change. Regression test failed before the fix and passes after; pnpm check:ci and pnpm e2e (6/6) green."
+    "Commits 5b07252 and 35420fe on origin/main: denied or unreadable-list hosts are not queued, queued jobs are deleted, a running attempt cannot write a deleted job back and rechecks the list before the commit. Regression tests, pnpm check:ci and pnpm e2e (6/6) green."
   ]
 }

@@ -10,11 +10,16 @@
   "created": "2026-12-28",
   "notes": [
     "The visibility of the destination is not checked, and queued jobs follow settings changed after the save.",
-    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing.",
+    "",
+    "Reopened 2026-12-28: A review of the first fix found gaps: cached or stale checks, fail-open denylist, write-back of deleted jobs.",
+    "- Was done, closed 2026-12-28.",
+    "- Result: Check the destination repository's visibility before uploading",
+    "- Evidence: Commit bd0f9d0 on origin/main: repository lookup before upload refuses public, internal or unknown visibility unless the user allowed that owner/repo on the options page; no new permission. Regression test failed before the fix and passes after; pnpm check:ci and pnpm e2e (6/6) green. Not checked against live GitHub."
   ],
   "closed": "2026-12-28",
   "result": "Check the destination repository's visibility before uploading",
   "evidence": [
-    "Commit bd0f9d0 on origin/main: repository lookup before upload refuses public, internal or unknown visibility unless the user allowed that owner/repo on the options page; no new permission. Regression test failed before the fix and passes after; pnpm check:ci and pnpm e2e (6/6) green. Not checked against live GitHub."
+    "Commits bd0f9d0 and 35420fe on origin/main: repository lookup with cache no-store before preparing and again before the commit; public, internal or unknown is refused unless allowed on the options page. Regression tests, pnpm check:ci and pnpm e2e (6/6) green. Not checked against live GitHub."
   ]
 }
