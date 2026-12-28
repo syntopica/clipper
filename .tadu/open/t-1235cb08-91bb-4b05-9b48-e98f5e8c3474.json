@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-1235cb08-91bb-4b05-9b48-e98f5e8c3474",
+  "title": "Try the upload checks in a real browser against GitHub",
+  "state": "pending",
+  "category": "testing",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "The visibility lookup, the public-repository option and the denylist rules are covered by unit and Playwright tests with a fake GitHub (35420fe). Nobody has tried them with a real token, nor a selection clip on X."
+  ],
+  "done_when": [
+    "A clip to a private repository uploads, one to a public repository is refused until the option is ticked, and a selection on X uploads only the selection"
+  ]
+}

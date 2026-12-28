@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-80eee362-7fc5-4885-a89f-7cc3d9e6b8f7",
+  "title": "Clip only the selection when it is inside a frame or a form field",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "A selection inside an iframe or an input still uploads the whole page: the page's own getSelection does not see it. Found on 2026-12-28 while fixing selection clips (fa29508)."
+  ],
+  "done_when": [
+    "A selection in a same-origin frame or a text field clips only that text, or the popup says the whole page will be clipped before it uploads"
+  ]
+}
