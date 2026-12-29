@@ -15,9 +15,12 @@ commit-msg:
     commitlint:
       run: pnpm exec commitlint --edit {1}
 
+# The scan is a script, .lefthook/pre-push/secrets.sh: lefthook skips every
+# command on a push that only deletes, renames or moves files.
 pre-push:
+  scripts:
+    secrets.sh:
+      runner: sh
   commands:
-    secrets:
-      run: gitleaks git --no-banner --redact --log-opts="HEAD --branches --not --remotes=origin"
     gate:
       run: pnpm run check:ci
